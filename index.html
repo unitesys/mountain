@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山徑物語 · 國家公園</title><link rel="stylesheet" href="style.css">
+<body class="onCover"><main></main>
+<header><button id="goHome" title="返回首頁" aria-label="返回首頁"><strong>⛰　山徑物語</strong></button><small id="mapName">國家公園</small><b id="cash"></b><span id="time"></span><button id="phase">開放營運</button><button id="pause">暫停</button><button id="speed">1×</button></header>
+<aside id="panel"><div class="row toolboxHead"><label id="panelTitle">建造整修</label><button id="look" title="巡視">巡視</button><button id="base">登山口</button><button id="fold" aria-label="收起工具" aria-expanded="true" aria-controls="drawer" title="收起工具"></button></div><div id="drawer">
+<div id="tools"></div><div id="surfaceType" hidden></div>
+<div id="brush" hidden><label id="sizeText"></label><input id="size" type="range" min="2" max="12" value="5"><label id="depthText"></label><input id="depth" type="range" min="20" max="240" step="20" value="80"></div>
+<div id="gardenPanel" hidden><label id="radiusText"></label><input id="spread" type="range" min="0" max="12" value="0" aria-label="種植半徑"></div><div id="details"></div>
+<button id="levelSite" hidden>整平基地</button><div id="edit" hidden><div class="row"><button id="undo">退一步</button><button id="clear">清除</button><button id="build">確認施工</button></div></div>
+<div id="notice" role="status"></div></div></aside>
+<section><button id="climate">天氣</button><button id="report">營運日報</button><button id="save">存檔</button><button id="load">讀檔</button><button id="newGame">難度 · 重玩</button><article hidden id="stats"><div id="reportNav" role="group" aria-label="報表分類"></div><div id="reportBody"></div></article><article hidden id="weatherPanel"><div class="row"><select id="season" aria-label="季節"><option value="-1">自動四季</option><option value="0">春季</option><option value="1">夏季</option><option value="2">秋季</option><option value="3">冬季</option></select><select id="weather" aria-label="天氣"><option value="-1">自動天氣</option><option value="0">晴朗</option><option value="1">多雲</option><option value="2">雨天</option><option value="3">山霧</option><option value="4">降雪</option></select></div><label id="clockLabel" for="clock"></label><input type="range" id="clock" min="0" max="23.75" step=".25" value="10">整修時可預覽日夜。開園後依時間變化，每四個營運日換季。</article></section>
+<nav><select id="areas" aria-label="定位山區"><option value="">山區定位</option></select><button id="labels">地名</button><button id="reset">全區</button><button id="plus">＋</button><button id="minus">－</button><button id="turn">旋轉</button></nav>
+<footer>左鍵選點　·　右鍵旋轉　·　中鍵或空白鍵拖曳平移　·　滾輪縮放　<span id="angles"></span></footer>
+<div id="landing">
+ <div class="homeStage">
+ <img class="trailArt" src="./images/trail-leads.png" alt="手持地圖的女登山者與扶著登山杖的男登山者">
+ <div class="homeTop"><div class="brandLine"><a href="https://www.youtube.com/channel/UCfwpTLtPJEbrPRxIKJtxMwg" target="_blank" rel="noopener noreferrer"><img src="./images/bluebird-logo09.png" alt="">青鳥趴趴走</a><span>山林系列</span></div>
+ <div class="homeLinks"><button id="tryDemo">▶ 遊戲展示</button><button id="playGuide">玩法說明</button><button id="preferences">畫面與聲音</button></div></div>
+ <div class="coverCopy">
+  <div class="kicker">MOUNTAIN TRAILS</div>
+  <h1><img src="./images/mountain-title.png" alt="山徑物語"></h1>
+  <p>從湖畔的登山口出發，打造你的山林步道。</p>
+  <div class="homeFields mapRow"><label>地圖<select id="parkMap"></select></label></div>
+  <div class="homeFields"><label>難度<select id="difficulty"><option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option><option value="showcase">展示 · 70%</option></select></label>
+  <label>園區進度<select id="progressMode"></select></label></div>
+  <div id="levelNote" aria-live="polite"></div>
+  <button id="enterPark" class="gold" disabled>準備山區地圖中…</button>
+  <div id="saveBrief"></div><div id="slotHint" role="status"></div>
+ </div>
+ <button id="account">登入／加入會員</button>
+ <div class="footLine"><span>© 2026 <a href="https://www.unitesys.com.tw" target="_blank" rel="noopener noreferrer">雲太系統</a></span><a href="mailto:blacleagle1028@gmail.com?subject=山徑物語%20意見回饋">✉ 意見回饋</a><button id="showStats">▥ 遊玩統計</button></div>
+ </div>
+</div>
+<dialog class="frontDialog" id="settings"><div class="memberTop"><strong>畫面與聲音</strong><button data-dismiss aria-label="關閉">×</button></div><label>遊戲畫質　<select id="quality"><option value="1.6">標準</option><option value="0.8">流暢</option><option value="2">細緻</option></select></label><label><input id="soundFx" type="checkbox"> 按鈕音效</label></dialog>
+<dialog class="frontDialog" id="howPlay"><div class="memberTop"><strong>山區經營指南</strong><button aria-label="關閉" data-dismiss>×</button></div>
+<p><b>建造整修</b>　從登山口或既有步道連點鋪設，右鍵旋轉、中鍵平移、滾輪縮放。確認施工前可退一步。</p>
+<p><b>整平基地</b>　第一點是基準高度。紅色步道會一併移除，確認前請留意路線是否會中斷。</p>
+<p><b>建築服務</b>　可先蓋再接路。施工後在工程總覽定位待接通的設施。</p>
+<p><b>交通接駁</b>　從「服務」在聯外道路旁建停車位或公車站牌。每格每日載客 2 人，每站每日最多 4 班、每班 6 人。交通和設施配額中較低者決定入園上限，實際來客數也受口碑影響。</p>
+ <p><b>開放營運</b>　點選建築查看使用率、排隊與營收。停止入園後，等全部旅客下山即可施工。</p>
+<p><b>展示園區</b>　每 1 公里取樣，約 70% 的內陸格點距離連通路線不超過 1.5 公里。展示另存於本機，不計入會員每日結算。</p><p>點左上角「山徑物語」返回首頁，遊戲會暫停。</p></dialog>
+<dialog class="frontDialog" id="playStats"><div class="memberTop"><strong>遊玩統計</strong><button aria-label="關閉" data-dismiss>×</button></div><div id="totals"></div><div id="parkTotals"></div></dialog><dialog class="frontDialog" id="member" aria-labelledby="memberTitle">
+<div class="memberTop"><strong id="memberTitle">會員中心</strong><button id="dismiss" aria-label="關閉">×</button></div>
+<form id="loginForm">
+<label>電子郵件<input name="email" type="email" autocomplete="username" required></label>
+<label>密碼<input name="password" type="password" autocomplete="current-password" minlength="6" required></label>
+<label id="newName" hidden>玩家名稱<input name="nickname" maxlength="24" autocomplete="nickname" disabled></label>
+<button class="gold" id="loginSubmit">登入</button>
+<div class="memberButtons"><button type="button" id="join">加入會員</button><button type="button" id="forgot">忘記密碼</button></div>
+</form>
+<div id="verification" hidden><p>請開啟驗證信中的連結，再回來按「已完成驗證」。</p><button id="checked" class="gold">已完成驗證</button><button id="resend">重寄驗證信</button></div>
+<div id="profile" hidden>
+<div class="memberButtons"><button id="rename">修改名稱</button><button id="refreshRuns">重新同步</button></div>
+<form id="editName" hidden><label>山林系列共用的玩家名稱<input name="nickname" maxlength="24" autocomplete="nickname" required></label><button class="gold">儲存名稱</button></form>
+</div>
+<output id="memberStatus" role="status"></output>
+<div id="runs"></div><button id="moreRuns" hidden>載入更多</button>
+<button id="logout" hidden>登出</button>
+</dialog><script src="mountain.js"></script><script src="membership.js"></script></body></html>
