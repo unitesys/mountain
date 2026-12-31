@@ -30,8 +30,8 @@ body[data-phase=open] #phase{background:#ffc4a0}
 #tools[hidden],button[hidden]{display:none}
 #tools label{letter-spacing:3px;color:#b8dcb6;margin-top:8px}
 #tools button{border-radius:6px}
-#panelTitle{font-weight:bold}
-@media(max-width:1050px){header small,#angles{display:none}footer{font-size:11px;padding:10px}nav{gap:3px;font-size:12px}}
+
+@media(max-width:1050px){header small{display:none}footer{font-size:11px;padding:10px}nav{gap:3px;font-size:12px}}
 @media(max-width:930px){aside{top:63px}section{top:62px}}
 @media(max-width:600px){aside{top:auto}header{gap:3px}section{top:76px}}
 
@@ -48,9 +48,9 @@ svg.glyph{display:inline-block;width:19px;height:19px;fill:none;stroke:currentCo
 #panel #tools button{flex-direction:column;gap:3px;padding:6px 1px;line-height:1.2}
 #tools button:not(.active) .glyph{color:#f1daa0}
 #panel #tools :is(#look,#plant){flex-direction:row}
-#panelTitle{cursor:pointer}
+
 .toolboxHead{position:sticky;top:-1px;z-index:5;background:#113c39;gap:6px;padding-bottom:4px}
-#base{font-size:12px;padding:7px;margin-left:auto}
+
 #fold{padding:7px}
 #panel .toolboxHead .glyph,#edit .glyph,#surfaceType .glyph{width:15px;height:15px}
 #edit button{padding:9px 5px}
@@ -110,7 +110,7 @@ svg.glyph{display:inline-block;width:19px;height:19px;fill:none;stroke:currentCo
 /* 工具卡片標題放立體縮圖，操作按鈕維持線條圖示。 */
 #panel .toolboxHead{gap:4px}
 #panel .toolboxHead button{font-size:12px;padding:6px}
-#panel #panelTitle{font-size:14px;letter-spacing:1px;margin-right:auto;white-space:nowrap}
+
 #panel.folded #look{display:none}
 #tools .toolCard summary{padding:2px 11px 2px 6px;min-height:39px;gap:6px;font-size:14px}
 .toolCard summary img{width:39px;height:35px;object-fit:contain;filter:drop-shadow(0 2px 2px #001b1688)}
@@ -238,9 +238,7 @@ body.onCover>main{display:none}
 .mapRow{margin-bottom:1dvh}
 .mapRow label{width:100%}
 
-#levelNote{margin:1.3dvh 0;line-height:1.45;font-size:clamp(13px,1.21vw,17px);color:#e1efda}
 #landing #enterPark{width:100%;height:clamp(50px,9.7dvh,84px);font-size:clamp(19px,1.9vw,28px);letter-spacing:3px;color:#512902;background:linear-gradient(#ffe489,#ffb439);box-shadow:0 5px #be6119}
-#saveBrief{margin-top:2.3dvh;color:#ffdc85;font-size:clamp(13px,1.3vw,18px)}
 #slotHint{font-size:13px;margin-top:4px}
 #landing #account,.footLine{height:36px;border:1px solid #ffcd67;border-radius:32px;background:#052e27f5;color:#ffda7d;font:600 14px "Microsoft JhengHei",sans-serif;padding:0 16px;white-space:nowrap}
 #landing #account{max-width:min(27%,calc(44vw - 170px));text-overflow:ellipsis;overflow:hidden}
@@ -272,9 +270,7 @@ body.onCover>main{display:none}
  #landing h1{width:82%;margin:auto}
  .coverCopy p{font-size:clamp(12px,3.4vw,16px);margin-bottom:12px}
  .homeFields{text-align:left}.homeFields select{height:42px;font-size:15px}
- #levelNote{margin:9px 0}
  #landing #enterPark{height:52px}
- #saveBrief{margin-top:16px}
  #landing #account{margin:10px auto 20px;min-height:40px}
  .footLine{position:static;transform:none;margin-top:auto}
 }
@@ -294,9 +290,7 @@ body.onCover>main{display:none}
  .coverCopy p{font-size:12px;margin-bottom:5px}
  .homeFields{gap:6px}.homeFields label{font-size:14px}.homeFields select{font-size:13px;height:34px;margin-top:0;padding:0 4px}
  .mapRow label{gap:8px}.mapRow{margin-bottom:3px}
- #levelNote{margin:4px 0;font-size:12px}
  #landing #enterPark{height:40px;font-size:17px;padding:0}
- #saveBrief{margin-top:10px;font-size:12px}
  #slotHint{font-size:11px;margin-top:2px}
  .footLine,#landing #account{position:absolute;left:auto;right:max(2vw,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));transform:none}
  #landing #account{bottom:calc(max(7px,env(safe-area-inset-bottom)) + 41px);max-width:40vw}
@@ -308,7 +302,6 @@ body.onCover>main{display:none}
  .homeFields select{height:31px}
  .coverCopy{padding-bottom:3px}
  .footLine{font-size:11px;padding:0 7px}
- #levelNote{margin:2px 0}
 }
 @media(orientation:portrait) and (max-height:660px){
  .trailArt{min-height:105px;max-width:65vw;margin-bottom:-24px}
@@ -316,13 +309,9 @@ body.onCover>main{display:none}
  .homeFields select{height:36px}
  .homeFields label{font-size:16px}
  #landing #enterPark{height:44px}
- #levelNote{margin:5px 0}
  .homeStage{padding-bottom:6px}
- #saveBrief{margin-top:12px}
 }
 
-#saveBrief{word-spacing:.18em;text-wrap:balance}
-@media(max-width:375px),(orientation:landscape) and (max-height:540px){#saveBrief{word-spacing:normal;font-size:12px}}
 @media(max-height:600px) and (orientation:portrait){.homeTop{padding-block:6px}.trailArt{margin-top:4px}.footLine{height:33px}}
 #panel #tools #serviceCard .toolGrid button{flex-direction:column}
 :is(#parkingOptions,#platformOptions):not([hidden]){display:flex;align-items:center;justify-content:space-between;padding:3px 8px 9px;color:#ffdb89}
@@ -352,7 +341,7 @@ body.onCover>main{display:none}
  header button,section>button,nav button,#areas,#panel .toolboxHead button,#edit button{font-size:13px;padding:6px;min-height:36px;min-width:36px}
  #goHome{background:#ffffff13;color:#ffdc91}
  #goHome strong{display:none}
- #goHome:before{content:'⛰';font-size:21px}
+ 
  #time{font-size:12px;white-space:normal;line-height:1.25;max-width:112px;text-align:center}
  #cash{font-size:14px}
  section{right:var(--r);top:var(--t);z-index:8;max-height:calc(100dvh - var(--t) - var(--b));overflow:auto}
@@ -362,7 +351,7 @@ body.onCover>main{display:none}
  #weatherPanel{width:100%}
  #panel{left:var(--l);top:calc(var(--t) + 54px);bottom:auto;max-height:calc(100dvh - var(--t) - var(--b) - 54px);width:min(264px,41vw);overscroll-behavior:contain;scroll-padding-block:50px}
  #panel .toolboxHead{top:-5px;padding:3px 2px 6px;gap:4px}
- #panelTitle{font-size:14px;letter-spacing:1px;white-space:nowrap}
+
  #panel #fold{width:38px;height:36px}
  #panel.folded{padding:3px 6px}
  #panel.folded .toolboxHead{padding:0}
@@ -416,7 +405,7 @@ body.onCover>main{display:none}
 @media(min-width:501px) and (max-width:640px) and (orientation:landscape){
  #panel:not(.folded){width:222px;max-height:calc(100dvh - var(--t) - var(--b) - 54px)}
  #panel .toolboxHead button,#panel #edit button{font-size:12px;padding-inline:3px;gap:2px}
- #panelTitle{font-size:12px}
+
  nav,section{left:auto;right:var(--r);max-width:calc(100vw - var(--l) - var(--r) - 226px)}
  nav button,section>button,section:has(#stats:not([hidden]))>button{padding-inline:3px;font-size:11px}
  nav,section{gap:2px}
@@ -481,13 +470,125 @@ body.manual{background:linear-gradient(135deg,#103d38,#326655);display:grid;plac
 
 #panel #tools :is(#platform,#slab){grid-column:span 2;flex-direction:row;gap:6px}
 
-footer #rotationHint{color:#ffdc91;font-weight:700;margin-right:14px;white-space:nowrap}
-#rotationHint kbd{display:inline-block;padding:1px 6px;border-radius:5px;background:#ffdc91;color:#103c39;font:bold 13px system-ui}
 #panel #edit #rotateSite:not([hidden]){display:flex;align-items:center;justify-content:center;margin:0 0 5px;min-height:40px;width:100%;font-weight:700}
 @media(pointer:coarse),(max-width:960px){
  #panel #edit #rotateSite:not([hidden]){min-height:44px;padding:4px 2px;font-size:14px}
 }
-@media(min-width:961px) and (max-width:1160px){
- footer:has(#rotationHint:not([hidden])){font-size:11px;padding:9px}
- footer:has(#rotationHint:not([hidden])) #angles{display:none}
+
+
+#settings .musicSettings{display:grid;grid-template-columns:1fr auto;align-items:center;border-block:1px solid #eeffef30;padding:5px 0 12px;margin:15px 0}
+#settings .musicSettings label{margin:6px 0}
+#settings .musicSettings output{display:inline-block;min-width:3em;text-align:right;color:#ffda8c;font-variant-numeric:tabular-nums}
+#settings #musicVolume{grid-column:1/-1;width:100%;margin:0;padding:0;min-height:30px;cursor:pointer}
+#settings #musicError{grid-column:1/-1;color:#ffba9d}
+#settings input{accent-color:#f8ca77}
+
+#settings .natureOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;border-top:1px solid #eeffef30;padding-top:10px}
+#settings .natureOptions label{display:flex;align-items:center;gap:7px;margin:0;min-height:36px;cursor:pointer}
+#settings .natureOptions input{margin:0;width:16px;height:16px}
+/* 天氣、報表與遊戲選單共用一列，展開的面板佔滿下方寬度。 */
+#parkBar{display:grid;grid-template-columns:1.2fr 1fr .85fr;gap:4px;padding:6px;width:288px;max-width:calc(100vw - 20px)}
+#parkBar>button{min-height:36px;white-space:nowrap;padding:6px 4px;font-size:14px}
+#parkBar>button[aria-expanded=true]{color:#133e36;background:#ffdb89;font-weight:bold}
+#parkBar>article{grid-column:1/-1;width:100%;max-width:none;min-width:0}
+#parkBar:has(#stats:not([hidden])){width:369px}
+#parkBar:has(article:not([hidden])){z-index:12}
+#parkBar button:focus-visible{outline:2px solid #ffe1a3;outline-offset:-3px}
+/* 子選單靠右展開，不改變上方按鈕的位置。 */
+#parkBar:has(#gameMenu:not([hidden])){overflow:visible}
+#parkBar #gameMenu:not([hidden]){
+ position:absolute;top:calc(100% + 6px);right:-7px;
+ display:grid;grid-template-columns:minmax(0,1fr);gap:5px;
+ width:148px;max-height:calc(100dvh - 138px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;
+ padding:6px;background:#103c39fa;border:1px solid #eefbd54a;
+ border-radius:14px;box-shadow:0 8px 24px #102b3540
 }
+#parkBar #weatherPanel{margin-top:2px;border-top:1px solid #eefbd531;padding:9px 2px 2px}
+#gameMenu button{min-height:40px;padding:6px 7px;white-space:nowrap;font-size:14px;line-height:1.4}
+#gameMenu #newGame{background:#081f224d}
+@media(max-height:380px){
+ #parkBar #gameMenu:not([hidden]){gap:2px;padding-block:4px}
+ #gameMenu button{min-height:32px;padding-block:4px}
+}
+@media(min-width:501px) and (max-width:640px) and (orientation:landscape){
+ #parkBar:has(#gameMenu:not([hidden])){width:min(280px,calc(100vw - var(--l) - var(--r) - 226px))}
+}
+#gameMenu #newGame:hover{background:#ffffff24}
+#menuToggle::before{content:"";display:inline-block;width:13px;height:2px;box-shadow:0 -5px,0 5px;background:currentColor;vertical-align:middle;margin:0 6px 2px 0}
+#weatherPanel .row{gap:8px}
+#weatherPanel select{width:50%;min-width:0;min-height:36px}
+#weatherPanel #clock{width:100%;margin:6px 0;accent-color:#ffdb89}
+@media(max-width:960px),(max-height:540px) and (pointer:coarse){
+ #parkBar{max-width:calc(100vw - var(--l) - var(--r))}
+ #parkBar>button{font-size:13px}
+}
+@media(max-width:500px),(max-width:760px) and (orientation:portrait){
+ #parkBar,#parkBar:has(#stats:not([hidden])){width:auto}
+}
+@media(min-width:501px) and (max-width:640px) and (orientation:landscape){
+ #parkBar:not(:has(article:not([hidden]))){width:min(280px,calc(100vw - var(--l) - var(--r) - 226px))}
+ #parkBar>button{font-size:12px}
+}
+
+/* 查看模式的結果置於工具之前，保留原先展開的工具分類。 */
+#inspection:not([hidden]){display:block;background:#082e2cca;border:1px solid #9fd6ba45;border-radius:10px;padding:9px;margin:4px 0 8px}
+#inspectTip{color:#ffe09a;font-size:13px;line-height:1.55}
+#panel #inspection #details{margin:6px 0 0;padding-top:6px;min-height:0}
+/* 兩個模式等寬，右側僅保留收合箭頭。 */
+#panel .toolboxHead :is(#look,#construct){flex:1 1 0;white-space:nowrap;font-size:13px;min-height:36px;gap:4px;justify-content:center;padding-inline:3px}
+#panel .toolboxHead :is(#look,#construct):not([hidden]){display:flex;align-items:center}
+#panel #construct:disabled{opacity:.5;cursor:not-allowed}
+#panel #tools[hidden]{display:none}
+#goHome{display:flex;align-items:center;gap:8px}
+#goHome img{display:block;width:36px;height:36px;object-fit:contain}
+@media(max-width:960px),(max-height:540px) and (pointer:coarse){
+ #goHome img{width:31px;height:31px}
+ header #goHome{padding:2px;background:transparent}
+}
+@media(min-width:501px) and (max-width:680px) and (orientation:landscape){
+ #panel .toolboxHead :is(#look,#construct) .glyph{display:none}
+}
+#panel #inspection #details:empty,#slotHint:empty{display:none}
+#landing #enterPark{margin-top:clamp(10px,2dvh,20px)}
+#slotHint:not(:empty){padding-top:5px}
+
+/* 操作提示預設收起，窄螢幕避開底部施工面板與定位列。 */
+#mapHelp{display:block;padding:0;background:none;box-shadow:none;border:0;z-index:7}
+:is(#mapHelpToggle,#globe){display:grid;place-items:center;width:38px;height:38px;border-radius:50%;padding:0;font:bold 21px system-ui;background:#103c39f7;color:#ffdf96;border:1px solid #eefbd56b;box-shadow:0 3px 10px #082f3055}
+:is(#mapHelpToggle,#globe):hover,:is(#mapHelpToggle,#globe)[aria-expanded=true]{background:#ffda88;color:#123d38}
+#mapTips{position:absolute;bottom:calc(100% + 7px);left:0;width:212px;max-height:calc(100dvh - 95px);overflow:auto;background:#103c39fa;border:1px solid #eefbd54a;border-radius:13px;padding:12px 15px;font-size:14px;line-height:1.8;box-shadow:0 6px 20px #082e2d49}
+#mapTips strong{display:block;font-size:15px;padding-bottom:5px;margin-bottom:5px;border-bottom:1px solid #eefbd535}
+#mapTips b{display:inline-block;min-width:6.2em}
+#mapTips .fingerTips{display:none}
+#mapTips #rotationHint{border-top:1px solid #eefbd535;padding-top:4px;margin-top:5px}
+@media(pointer:coarse),(pointer:none) and (max-width:960px){
+ #mapTips .mouseTips{display:none}
+ #mapTips div.fingerTips{display:block}
+ #mapTips b.fingerTips{display:inline-block}
+ :is(#mapHelpToggle,#globe){width:42px;height:42px}
+}
+@media(max-width:960px),(max-height:540px) and (pointer:coarse){
+ #mapHelp{left:auto;right:calc(var(--r) + 50px);bottom:calc(var(--b) + var(--sheet,0px) + 5px)}
+ #mapTips{left:auto;right:0;max-height:calc(100dvh - var(--sheet,0px) - var(--b) - var(--t) - 120px)}
+}
+
+/* 地圖工具和操作提示共用圓形按鈕，僅在展開時占用地圖空間。 */
+#mapNav{left:auto;width:max-content;z-index:7;padding:0;border:0;box-shadow:none;background:none}
+#globe svg{width:25px;height:25px}
+#mapTools:not([hidden]){display:flex;align-items:center;gap:4px;position:absolute;right:0;bottom:calc(100% + 7px);padding:6px;white-space:nowrap;background:#103c39fa;border:1px solid #eefbd54a;border-radius:14px;box-shadow:0 6px 20px #082e2d49;width:max-content;max-width:calc(100vw - var(--l,20px) - var(--r,20px))}
+#mapTools button{flex:none}
+@media(max-width:960px),(max-height:540px) and (pointer:coarse){
+ #mapNav{bottom:calc(var(--b) + var(--sheet,0px) + 5px)}
+ #mapTools #areas{min-width:0;flex:1 1 auto}
+}
+@media(min-width:501px) and (max-width:640px) and (orientation:landscape){
+ #mapTools:not([hidden]){max-width:calc(100vw - var(--l) - var(--r) - 226px)}
+}
+@media(max-width:355px),(min-width:501px) and (max-width:570px) and (orientation:landscape){
+ #mapTools:not([hidden]){gap:2px;padding:4px}
+ #mapTools button{padding-inline:3px;font-size:12px;min-width:32px}
+}
+
+#panel #tools #serviceCard .toolGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+#panel #tools #trailsCard .toolGrid{grid-template-columns:repeat(3,minmax(0,1fr))}

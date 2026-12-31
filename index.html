@@ -1,17 +1,39 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><link rel="icon" type="image/png" href="./images/bluebird-logo09.png"><link rel="apple-touch-icon" href="./images/bluebird-logo09.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=rotate1">
+<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=boardtunnel2">
 <body class="onCover"><main></main>
-<header><button id="goHome" title="返回首頁" aria-label="返回首頁"><strong>⛰　青鳥築山林</strong></button><small id="mapName">國家公園</small><b id="cash"></b><span id="time"></span><button id="phase">開放營運</button><button id="pause">暫停</button><button id="speed">1×</button></header>
-<aside id="panel"><div class="row toolboxHead"><label id="panelTitle">建造整修</label><button id="look" title="巡視">巡視</button><button id="base">登山口</button><button id="fold" aria-label="收起工具" aria-expanded="true" aria-controls="drawer" title="收起工具"></button></div><div id="drawer">
+<header><button id="goHome" title="返回首頁" aria-label="返回首頁"><img src="./images/bluebird-logo09.png" alt="" width="36" height="36"><strong>青鳥築山林</strong></button><small id="mapName">國家公園</small><b id="cash"></b><span id="time"></span><button id="phase">開放營運</button><button id="pause">暫停</button><button id="speed">1×</button></header>
+<aside id="panel"><div class="row toolboxHead"><button id="look" title="點選地圖查看設施、路線或旅客" aria-controls="inspection">查看資訊</button><button id="construct" aria-controls="tools" title="選擇地形、鋪設、服務或種植工具">建築修造</button><button id="fold" aria-label="收起工具" aria-expanded="true" aria-controls="drawer" title="收起工具"></button></div><div id="drawer"><div hidden id="inspection"><div id="inspectTip" role="status"></div></div>
 <div id="tools"></div><div id="surfaceType" hidden></div>
 <div id="brush" hidden><label id="sizeText"></label><input id="size" type="range" min="2" max="12" step="0.5" value="2.5"><label id="depthText"></label><input id="depth" type="range" min="20" max="240" step="20" value="80"></div>
 <div id="gardenPanel" hidden><label id="radiusText"></label><input id="spread" type="range" min="0" max="12" value="0" aria-label="種植半徑"></div><div id="details"></div>
 <button id="levelSite" hidden>整平基地</button><div id="edit" hidden><button id="rotateSite" hidden>旋轉 90°（R）</button><div class="row"><button id="undo">退一步</button><button id="clear">清除</button><button id="build">確認施工</button></div></div>
 <div id="notice" role="status"></div></div></aside>
-<section><button id="climate">天氣</button><button id="report">營運日報</button><button id="save">存檔</button><button id="load">讀檔</button><button id="newGame">難度 · 重玩</button><button id="parkGuide" aria-label="玩法說明" title="玩法說明（另開視窗）">說明</button><article hidden id="stats"><div id="reportNav" role="group" aria-label="報表分類"></div><div id="reportBody"></div></article><article hidden id="weatherPanel"><div class="row"><select id="season" aria-label="季節"><option value="-1">自動四季</option><option value="0">春季</option><option value="1">夏季</option><option value="2">秋季</option><option value="3">冬季</option></select><select id="weather" aria-label="天氣"><option value="-1">自動天氣</option><option value="0">晴朗</option><option value="1">多雲</option><option value="2">雨天</option><option value="3">山霧</option><option value="4">降雪</option></select></div><label id="clockLabel" for="clock"></label><input type="range" id="clock" min="0" max="23.75" step=".25" value="10">整修時可預覽日夜。開園後依時間變化，每四個營運日換季。</article></section>
-<nav><select id="areas" aria-label="定位山區"><option value="">山區定位</option></select><button id="labels">地名</button><button id="reset">全區</button><button id="plus">＋</button><button id="minus">－</button><button id="turn">旋轉</button></nav>
-<footer><span id="rotationHint" hidden><kbd>R</kbd> <span id="rotationAction"></span></span>左鍵選點　·　右鍵旋轉　·　中鍵或空白鍵拖曳平移　·　滾輪縮放　<span id="angles"></span></footer>
+<section id="parkBar" aria-label="園區操作">
+ <button id="climate" aria-expanded="false" aria-controls="weatherPanel" title="天氣與日照">天氣</button>
+ <button id="report" aria-expanded="false" aria-controls="stats">營運日報</button>
+ <button id="menuToggle" aria-expanded="false" aria-controls="gameMenu">選單</button>
+ <article hidden id="gameMenu" aria-label="遊戲選單">
+  <button id="save">存檔</button><button id="load">讀檔</button>
+  <button id="weatherSettings">畫面與聲音</button><button id="parkGuide" aria-label="玩法說明" title="玩法說明（另開視窗）">玩法說明</button>
+  <button id="newGame">難度 · 重玩</button>
+ </article>
+ <article hidden id="stats"><div id="reportNav" role="group" aria-label="報表分類"></div><div id="reportBody"></div></article><article hidden id="weatherPanel"><div class="row"><select id="season" aria-label="季節"><option value="-1">自動四季</option><option value="0">春季</option><option value="1">夏季</option><option value="2">秋季</option><option value="3">冬季</option></select><select id="weather" aria-label="天氣"><option value="-1">自動天氣</option><option value="0">晴朗</option><option value="1">多雲</option><option value="2">雨天</option><option value="3">山霧</option><option value="4">降雪</option></select></div><label id="clockLabel" for="clock"></label><input type="range" id="clock" min="0" max="23.75" step=".25" value="10">整修時可預覽日夜。開園後依時間變化，每四個營運日換季。</article></section>
+<nav id="mapNav" aria-label="地圖工具">
+<button id="globe" type="button" title="地圖工具" aria-label="地圖工具" aria-expanded="false" aria-controls="mapTools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2.4 12h19.2M4 6.8Q12 10 20 6.8M4 17.2Q12 14 20 17.2"/></svg></button>
+<div id="mapTools" hidden><select id="areas" aria-label="定位山區"><option value="">山區定位</option><option value="entrance">回到登山口</option></select><button id="labels">地名</button><button id="reset">全區</button><button id="plus">＋</button><button id="minus">－</button><button id="turn">旋轉</button></div></nav>
+<footer id="mapHelp">
+ <button id="mapHelpToggle" type="button" aria-expanded="false" aria-controls="mapTips" aria-label="地圖操作提示" title="地圖操作提示">?</button>
+ <div id="mapTips" hidden>
+  <div class="mouseTips"><strong>滑鼠操作</strong>
+   <div><b>左鍵</b>選點</div><div><b>右鍵拖曳</b>轉動視角</div><div><b>中鍵拖曳</b>平移地圖</div><div><b>滾輪</b>縮放</div>
+  </div>
+  <div class="fingerTips"><strong>觸控操作</strong>
+   <div><b>輕點</b>選點</div><div><b>單指拖曳</b>平移地圖</div><div><b>雙指張合</b>縮放</div><div><b>雙指扭轉</b>旋轉視角</div><div><b>雙指上下滑</b>調整俯角</div>
+  </div>
+  <div id="rotationHint" hidden><b class="mouseTips">按 R</b><b class="fingerTips">點旋轉鈕</b><span id="rotationAction"></span></div>
+ </div>
+</footer>
 <div id="landing">
  <div class="homeStage">
  <img class="trailArt" src="./images/trail-leads.png" alt="手持地圖的女登山者與扶著登山杖的男登山者">
@@ -24,9 +46,9 @@
   <div class="homeFields mapRow"><label>地圖<select id="parkMap"></select></label></div>
   <div class="homeFields"><label>難度<select id="difficulty"><option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option><option value="showcase">展示 · 70%</option></select></label>
   <label>進度<select id="progressMode"></select></label></div>
-  <div id="levelNote" aria-live="polite"></div>
+  
   <button id="enterPark" class="gold" disabled>準備山區地圖中…</button>
-  <div id="saveBrief"></div><div id="slotHint" role="status"></div>
+  <div id="slotHint" role="status"></div>
  </div>
  <button id="account">登入／加入會員</button>
  <div class="footLine"><span>© 2026 <a href="https://www.unitesys.com.tw" target="_blank" rel="noopener noreferrer">雲太系統</a></span><a href="mailto:blacleagle1028@gmail.com?subject=青鳥築山林%20意見回饋">✉ 意見回饋</a><button id="showStats">▥ 遊玩統計</button></div>
@@ -38,7 +60,8 @@
  <div id="movieError" role="alert" hidden>影片無法播放，請檢查影片檔案或使用支援 MP4 的瀏覽器。</div>
  <div class="movieChapters" role="group" aria-label="跳至示範段落"><button data-seconds="0">進入展示</button><button data-seconds="6.7">地圖操作</button><button data-seconds="32.7">鋪設馬路</button><button data-seconds="42.3">安置涼亭</button><button data-seconds="58.9">查看營運</button></div>
 </dialog>
-<dialog class="frontDialog" id="settings"><div class="memberTop"><strong>畫面與聲音</strong><button data-dismiss aria-label="關閉">×</button></div><label>遊戲畫質　<select id="quality"><option value="1.6">標準</option><option value="0.8">流暢</option><option value="2">細緻</option></select></label><label><input id="soundFx" type="checkbox"> 按鈕音效</label></dialog>
+<audio id="parkMusic" preload="none" loop src="./audio/lakeside.mp3"></audio>
+<dialog class="frontDialog" id="settings"><div class="memberTop"><strong>畫面與聲音</strong><button data-dismiss aria-label="關閉">×</button></div><label>遊戲畫質　<select id="quality"><option value="1.6">標準</option><option value="0.8">流暢</option><option value="2">細緻</option></select></label><div class="natureOptions"><label><input id="flowOn" type="checkbox" checked> 動態流水</label><label><input id="cloudOn" type="checkbox" checked> 動態雲層</label><label><input id="wavesOn" type="checkbox" checked> 水面波紋</label><label><input id="wildlifeOn" type="checkbox" checked> 野生動物</label></div><div class="musicSettings"><label><input type="checkbox" id="musicOn" checked> 背景音樂</label><label for="musicVolume">音量 <output id="volumeValue" for="musicVolume">35%</output></label><input id="musicVolume" type="range" min="0" max="100" value="35"><small id="musicError" hidden>音樂無法播放，請重新開啟背景音樂。</small></div><label><input id="soundFx" type="checkbox"> 按鈕音效</label></dialog>
 
 <dialog class="frontDialog" id="playStats"><div class="memberTop"><strong>遊玩統計</strong><button aria-label="關閉" data-dismiss>×</button></div><div id="totals"></div><div id="parkTotals"></div></dialog><dialog class="frontDialog" id="member" aria-labelledby="memberTitle">
 <div class="memberTop"><strong id="memberTitle">會員中心</strong><button id="dismiss" aria-label="關閉">×</button></div>
@@ -57,4 +80,4 @@
 <output id="memberStatus" role="status"></output>
 <div id="runs"></div><button id="moreRuns" hidden>載入更多</button>
 <button id="logout" hidden>登出</button>
-</dialog><script src="mountain.js?v=plants1"></script><script src="membership.js"></script></body></html>
+</dialog><script src="mountain.js?v=trek1"></script><script src="membership.js"></script></body></html>
