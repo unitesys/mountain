@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><link rel="icon" type="image/png" href="./images/bluebird-logo09.png"><link rel="apple-touch-icon" href="./images/bluebird-logo09.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=boardtunnel2">
+<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=detail2">
 <body class="onCover"><main></main>
 <header><button id="goHome" title="返回首頁" aria-label="返回首頁"><img src="./images/bluebird-logo09.png" alt="" width="36" height="36"><strong>青鳥築山林</strong></button><small id="mapName">國家公園</small><b id="cash"></b><span id="time"></span><button id="phase">開放營運</button><button id="pause">暫停</button><button id="speed">1×</button></header>
 <aside id="panel"><div class="row toolboxHead"><button id="look" title="點選地圖查看設施、路線或旅客" aria-controls="inspection">查看資訊</button><button id="construct" aria-controls="tools" title="選擇地形、鋪設、服務或種植工具">建築修造</button><button id="fold" aria-label="收起工具" aria-expanded="true" aria-controls="drawer" title="收起工具"></button></div><div id="drawer"><div hidden id="inspection"><div id="inspectTip" role="status"></div></div>
@@ -61,7 +61,11 @@
  <div class="movieChapters" role="group" aria-label="跳至示範段落"><button data-seconds="0">進入展示</button><button data-seconds="6.7">地圖操作</button><button data-seconds="32.7">鋪設馬路</button><button data-seconds="42.3">安置涼亭</button><button data-seconds="58.9">查看營運</button></div>
 </dialog>
 <audio id="parkMusic" preload="none" loop src="./audio/lakeside.mp3"></audio>
-<dialog class="frontDialog" id="settings"><div class="memberTop"><strong>畫面與聲音</strong><button data-dismiss aria-label="關閉">×</button></div><label>遊戲畫質　<select id="quality"><option value="1.6">標準</option><option value="0.8">流暢</option><option value="2">細緻</option></select></label><div class="natureOptions"><label><input id="flowOn" type="checkbox" checked> 動態流水</label><label><input id="cloudOn" type="checkbox" checked> 動態雲層</label><label><input id="wavesOn" type="checkbox" checked> 水面波紋</label><label><input id="wildlifeOn" type="checkbox" checked> 野生動物</label></div><div class="musicSettings"><label><input type="checkbox" id="musicOn" checked> 背景音樂</label><label for="musicVolume">音量 <output id="volumeValue" for="musicVolume">35%</output></label><input id="musicVolume" type="range" min="0" max="100" value="35"><small id="musicError" hidden>音樂無法播放，請重新開啟背景音樂。</small></div><label><input id="soundFx" type="checkbox"> 按鈕音效</label></dialog>
+<dialog class="frontDialog" id="settings"><div class="memberTop"><strong>畫面與聲音</strong><button data-dismiss aria-label="關閉">×</button></div><div class="options">
+<fieldset><legend>遊戲畫質</legend><div class="qualityRow" id="quality"><label><input type="radio" name="quality" value="0.8">流暢</label><label><input type="radio" name="quality" value="1.6" checked>標準</label><label><input type="radio" name="quality" value="2">細緻</label></div></fieldset>
+<fieldset class="natureGroup"><legend>自然效果</legend><div class="natureOptions"><label>動態流水<input type="checkbox" id="flowOn" checked></label><label>動態雲層<input type="checkbox" id="cloudOn" checked></label><label>水面波紋<input type="checkbox" id="wavesOn" checked></label><label>野生動物<input type="checkbox" id="wildlifeOn" checked></label></div></fieldset>
+<fieldset class="musicSettings"><legend>聲音</legend><div class="soundOptions"><label>背景音樂<input type="checkbox" id="musicOn" checked></label><label>按鈕音效<input type="checkbox" id="soundFx"></label></div><label class="volume" for="musicVolume">音量 <output id="volumeValue" for="musicVolume">35%</output></label><input id="musicVolume" type="range" min="0" max="100" value="35"><small id="musicError" hidden>音樂無法播放，請重新開啟背景音樂。</small></fieldset>
+<button type="button" data-dismiss class="done">完成</button></div></dialog>
 
 <dialog class="frontDialog" id="playStats"><div class="memberTop"><strong>遊玩統計</strong><button aria-label="關閉" data-dismiss>×</button></div><div id="totals"></div><div id="parkTotals"></div></dialog><dialog class="frontDialog" id="member" aria-labelledby="memberTitle">
 <div class="memberTop"><strong id="memberTitle">會員中心</strong><button id="dismiss" aria-label="關閉">×</button></div>
@@ -80,4 +84,4 @@
 <output id="memberStatus" role="status"></output>
 <div id="runs"></div><button id="moreRuns" hidden>載入更多</button>
 <button id="logout" hidden>登出</button>
-</dialog><script src="mountain.js?v=trek1"></script><script src="membership.js"></script></body></html>
+</dialog><script src="mountain.js?v=detail2"></script><script src="membership.js"></script></body></html>
