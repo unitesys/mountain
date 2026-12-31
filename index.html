@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><link rel="icon" type="image/png" href="./images/bluebird-logo09.png"><link rel="apple-touch-icon" href="./images/bluebird-logo09.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=rides1">
+<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=walkpad2">
 <body class="onCover"><main></main>
 <header><button id="goHome" title="返回首頁" aria-label="返回首頁"><img src="./images/bluebird-logo09.png" alt="" width="36" height="36"><strong>青鳥築山林</strong></button><small id="mapName">國家公園</small><b id="cash"></b><span id="time"></span><button id="phase">開放營運</button><button id="pause">暫停</button><button id="speed">1×</button></header>
 <aside id="panel"><div class="row toolboxHead"><button id="look" title="點選地圖查看設施、路線或旅客" aria-controls="inspection">查看資訊</button><button id="construct" aria-controls="tools" title="選擇地形、鋪設、服務或種植工具">建築修造</button><button id="fold" aria-label="收起工具" aria-expanded="true" aria-controls="drawer" title="收起工具"></button></div><div id="drawer"><div hidden id="inspection"><div id="inspectTip" role="status"></div></div>
@@ -39,14 +39,18 @@
  <div id="walkToolbar">
   <div id="walkPick"><b>選擇起點</b><span id="walkNote" role="status"></span></div>
   <div id="walkData"><b id="walkDistance"></b><span id="walkClock"></span></div>
-  <button id="walkCenter">遊客中心</button><button id="walkHome">首條路線</button><button id="walkBegin" disabled>開始探索</button>
-  <button id="walkBack">回頭</button><button id="walkView">第一人稱</button>
+  <button id="walkBegin" disabled>確認出發</button>
+  <button id="walkView">第一人稱</button>
   <button id="walkExit">返回經營</button>
  </div>
  <div id="walkRide" aria-live="polite"></div>
- <div id="walkPad" aria-label="拖曳搖桿行走"><div id="walkKnob"></div></div>
+ <div id="walkPad" role="group" aria-label="移動與轉向">
+  <button type="button" aria-label="向左平移" data-shift="-1"></button>
+  <div id="walkStick" role="group" aria-label="拖曳搖桿，上下行走，左右轉身"><i></i><i></i><i></i><i></i><div id="walkKnob"></div></div>
+  <button type="button" aria-label="向右平移" data-shift="1"></button>
+ </div>
  <div id="walkFork" aria-live="polite"></div>
- <div id="walkHow"><span>↑ 前進　↓ 後退　← 左轉　→ 右轉　Esc 返回</span><span>搖桿前後走 · 左右轉</span></div>
+ <div id="walkHow"><span>↑ 前進　↓ 後退　← 左轉　→ 右轉　Esc 返回</span><span>搖桿行走轉向 · 箭頭平移</span></div>
 </div>
 <div id="landing">
  <div class="homeStage">
@@ -57,11 +61,13 @@
   <div class="kicker">MOUNTAIN TRAILS</div>
   <h1><img src="./images/mountain-title.png" alt="青鳥築山林"></h1>
   <p>從湖畔的登山口出發，打造你的山林步道。</p>
-  <div class="homeFields mapRow"><label>地圖<select id="parkMap"></select></label></div>
-  <div class="homeFields"><label>難度<select id="difficulty"><option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option><option value="showcase">展示 · 70%</option></select></label>
+  <div class="parkSetup">
+  <div class="homeFields mapRow"><label>地圖<select id="parkMap"></select></label><img id="mapThumb" alt=""></div>
+  <div class="homeFields"><label>難度<select id="difficulty"><option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option><option value="showcase">展示</option></select></label>
   <label>進度<select id="progressMode"></select></label></div>
   
   <button id="enterPark" class="gold" disabled>準備山區地圖中…</button>
+  </div>
   <div id="slotHint" role="status"></div>
  </div>
  <button id="account">登入／加入會員</button>
@@ -70,9 +76,9 @@
 </div>
 <dialog class="frontDialog" id="movieBox" aria-labelledby="movieTitle">
  <div class="memberTop"><strong id="movieTitle">國家公園 · 操作示範</strong><button data-dismiss aria-label="關閉影片">×</button></div>
- <video id="parkMovie" aria-label="國家公園遊戲操作示範，含畫面提示" playsinline controls preload="none" src="./videos/national-park-demo.mp4"></video>
+ <video id="parkMovie" aria-label="國家公園經營與沉浸體驗操作示範，含畫面提示" playsinline controls preload="none" src="./videos/national-park-demo.mp4?v=walk1"></video>
  <div id="movieError" role="alert" hidden>影片無法播放，請檢查影片檔案或使用支援 MP4 的瀏覽器。</div>
- <div class="movieChapters" role="group" aria-label="跳至示範段落"><button data-seconds="0">進入展示</button><button data-seconds="6.7">地圖操作</button><button data-seconds="32.7">鋪設馬路</button><button data-seconds="42.3">安置涼亭</button><button data-seconds="58.9">查看營運</button></div>
+ <div class="movieChapters" role="group" aria-label="跳至示範段落"><button data-seconds="0">進入展示</button><button data-seconds="6.7">地圖操作</button><button data-seconds="32.7">鋪設馬路</button><button data-seconds="42.3">安置涼亭</button><button data-seconds="58.9">查看營運</button><button data-seconds="79">沉浸體驗</button></div>
 </dialog>
 <audio id="parkMusic" preload="none" loop src="./audio/lakeside.mp3"></audio>
 <dialog class="frontDialog" id="settings"><div class="memberTop"><strong>畫面與聲音</strong><button data-dismiss aria-label="關閉">×</button></div><div class="options">
@@ -98,4 +104,4 @@
 <output id="memberStatus" role="status"></output>
 <div id="runs"></div><button id="moreRuns" hidden>載入更多</button>
 <button id="logout" hidden>登出</button>
-</dialog><script src="mountain.js?v=walk22"></script><script src="membership.js"></script></body></html>
+</dialog><script src="mountain.js?v=seasons1"></script><script src="membership.js"></script></body></html>
