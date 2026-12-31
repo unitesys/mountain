@@ -487,7 +487,7 @@ body.manual{background:linear-gradient(135deg,#103d38,#326655);display:grid;plac
 #settings .natureOptions label{display:flex;align-items:center;gap:7px;margin:0;min-height:36px;cursor:pointer}
 #settings .natureOptions input{margin:0;width:16px;height:16px}
 /* 天氣、報表與遊戲選單共用一列，展開的面板佔滿下方寬度。 */
-#parkBar{display:grid;grid-template-columns:1.2fr 1fr .85fr;gap:4px;padding:6px;width:288px;max-width:calc(100vw - 20px)}
+#parkBar{display:grid;grid-template-columns:1.2fr 1fr 1fr .85fr;gap:4px;padding:6px;width:369px;max-width:calc(100vw - 20px)}
 #parkBar>button{min-height:36px;white-space:nowrap;padding:6px 4px;font-size:14px}
 #parkBar>button[aria-expanded=true]{color:#133e36;background:#ffdb89;font-weight:bold}
 #parkBar>article{grid-column:1/-1;width:100%;max-width:none;min-width:0}
@@ -626,3 +626,58 @@ body.manual{background:linear-gradient(135deg,#103d38,#326655);display:grid;plac
 }
 
 @media(max-width:370px){#settings{padding:14px}#settings .options label{padding-inline:5px;letter-spacing:0;gap:4px}}
+
+/* 探索層保留原本的經營面板狀態，退出後即可回到同一個工具。 */
+body[data-explore]>:is(header,aside,#parkBar,#mapHelp,#mapNav,#guide){display:none!important}
+#parkBar>#immersive{background:#ffdc88;color:#163d34;font-weight:700}
+#walkHud{position:fixed;inset:0;z-index:15;pointer-events:none;color:#fff7dc;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box}
+#walkHud[hidden],body[data-explore=pick] :is(#walkPad,#walkData,#walkBack,#walkView,#walkHow),body[data-explore=walk] :is(#walkPick,#walkHome,#walkBegin),#walkFork:empty{display:none}
+#walkToolbar,#walkFork,#walkHow{background:#0c3734f2;border:1px solid #d3e1cb66;border-radius:16px;box-shadow:0 4px 15px #102c2826;padding:7px;display:flex;gap:6px;align-items:center;justify-content:center;max-width:100%;box-sizing:border-box;flex-wrap:wrap}
+#walkToolbar,#walkFork,#walkPad{pointer-events:auto}
+#walkData,#walkPick{display:flex;flex-direction:column;padding:0 10px;font-size:13px;line-height:1.5}
+#walkHud b{color:#ffdc88;font-size:16px}
+#walkHud button{display:flex;align-items:center;justify-content:center;min-height:40px;border:0;border-radius:10px;padding:7px 12px;background:#315956;color:#fff9ec;font-size:14px;cursor:pointer}
+#walkHud :is(#walkBegin,#walkExit),#walkFork button:not(:last-child){background:#ffdc88;color:#133d35;font-weight:700}
+#walkHud #walkBegin{background:#89e6be}
+#walkHud button:hover{filter:brightness(1.12)}
+#walkFork{margin-top:auto;margin-bottom:50px;max-height:38dvh;overflow:auto}
+#walkFork span{padding:0 8px}
+#walkHow{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));font-size:13px;padding:8px 14px}
+#walkHow span+span{display:none}
+#walkPad{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:calc(18px + env(safe-area-inset-left));width:108px;height:108px;border-radius:50%;border:2px solid #fff9;box-shadow:inset 0 0 0 7px #ffffff17;background:#10383491;touch-action:none;display:grid;place-items:center;cursor:grab}
+#walkKnob{width:43px;height:43px;background:#ffdc88;border-radius:50%;box-shadow:0 3px 9px #08241e80}
+@media(pointer:coarse),(max-width:760px){
+ #walkHow span:first-child{display:none}
+ #walkHow span+span{display:block}
+ #walkHow{right:8px;font-size:12px;padding:6px 9px}
+ #walkFork{align-self:end;max-width:calc(100% - 130px);margin-bottom:36px}
+ #walkToolbar{gap:4px;padding:5px}
+ #walkHud button{font-size:13px;padding:6px 8px}
+ #walkPick{width:100%;text-align:center}
+ #walkData{padding:0 4px;font-size:11px}
+ #walkHud b{font-size:14px}
+}
+
+#walkToolbar button:focus-visible,#walkFork button:focus-visible{outline:2px solid white;outline-offset:2px}
+
+@media(max-width:400px){#walkToolbar{max-width:100%}#walkData{width:100%;flex-direction:row;align-items:center;justify-content:center;gap:12px}#walkPad{left:9px;bottom:13px;width:94px;height:94px}#walkHow{font-size:11px}}
+
+@media(max-width:960px),(max-height:540px) and (pointer:coarse){
+ #parkBar #report .reportSuffix{display:none}
+ body[data-phase="build"] #parkBar{grid-template-columns:1.3fr .7fr 1fr .85fr}
+}
+@media(max-width:360px),(min-width:501px) and (max-width:640px) and (orientation:landscape){
+ #parkBar>button{font-size:12px;padding-inline:2px}
+ #menuToggle::before{display:none}
+}
+@media(hover:hover) and (pointer:fine){#walkHud #walkPad{display:none}#walkHow span:first-child{display:block}#walkHow span+span{display:none}}
+
+#walkFork button.facing{outline:3px solid #92f6c2;outline-offset:1px;background:#a2f5ce;color:#163d34}
+
+body[data-explore=walk] #walkCenter{display:none}
+@media(max-width:430px){body[data-explore=pick] #walkToolbar{display:grid;grid-template-columns:1fr 1fr}#walkPick{grid-column:1/-1}}
+
+/* 搭乘選項保留在上方，避開岔路和觸控搖桿。 */
+#walkRide{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;pointer-events:auto;max-width:min(96%,620px);max-height:24dvh;overflow:auto;padding:6px;border-radius:14px;background:#0c3734f2}
+#walkRide:empty,#walkHud[data-riding] :is(#walkPad,#walkHow){display:none}
+#walkHud #walkRide button{background:#ffda80;color:#133d35;font-weight:bold}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><link rel="icon" type="image/png" href="./images/bluebird-logo09.png"><link rel="apple-touch-icon" href="./images/bluebird-logo09.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=detail2">
+<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=rides1">
 <body class="onCover"><main></main>
 <header><button id="goHome" title="返回首頁" aria-label="返回首頁"><img src="./images/bluebird-logo09.png" alt="" width="36" height="36"><strong>青鳥築山林</strong></button><small id="mapName">國家公園</small><b id="cash"></b><span id="time"></span><button id="phase">開放營運</button><button id="pause">暫停</button><button id="speed">1×</button></header>
 <aside id="panel"><div class="row toolboxHead"><button id="look" title="點選地圖查看設施、路線或旅客" aria-controls="inspection">查看資訊</button><button id="construct" aria-controls="tools" title="選擇地形、鋪設、服務或種植工具">建築修造</button><button id="fold" aria-label="收起工具" aria-expanded="true" aria-controls="drawer" title="收起工具"></button></div><div id="drawer"><div hidden id="inspection"><div id="inspectTip" role="status"></div></div>
@@ -12,6 +12,7 @@
 <section id="parkBar" aria-label="園區操作">
  <button id="climate" aria-expanded="false" aria-controls="weatherPanel" title="天氣與日照">天氣</button>
  <button id="report" aria-expanded="false" aria-controls="stats">營運日報</button>
+ <button id="immersive">沉浸體驗</button>
  <button id="menuToggle" aria-expanded="false" aria-controls="gameMenu">選單</button>
  <article hidden id="gameMenu" aria-label="遊戲選單">
   <button id="save">存檔</button><button id="load">讀檔</button>
@@ -34,6 +35,19 @@
   <div id="rotationHint" hidden><b class="mouseTips">按 R</b><b class="fingerTips">點旋轉鈕</b><span id="rotationAction"></span></div>
  </div>
 </footer>
+<div id="walkHud" hidden>
+ <div id="walkToolbar">
+  <div id="walkPick"><b>選擇起點</b><span id="walkNote" role="status"></span></div>
+  <div id="walkData"><b id="walkDistance"></b><span id="walkClock"></span></div>
+  <button id="walkCenter">遊客中心</button><button id="walkHome">首條路線</button><button id="walkBegin" disabled>開始探索</button>
+  <button id="walkBack">回頭</button><button id="walkView">第一人稱</button>
+  <button id="walkExit">返回經營</button>
+ </div>
+ <div id="walkRide" aria-live="polite"></div>
+ <div id="walkPad" aria-label="拖曳搖桿行走"><div id="walkKnob"></div></div>
+ <div id="walkFork" aria-live="polite"></div>
+ <div id="walkHow"><span>↑ 前進　↓ 後退　← 左轉　→ 右轉　Esc 返回</span><span>搖桿前後走 · 左右轉</span></div>
+</div>
 <div id="landing">
  <div class="homeStage">
  <img class="trailArt" src="./images/trail-leads.png" alt="手持地圖的女登山者與扶著登山杖的男登山者">
@@ -84,4 +98,4 @@
 <output id="memberStatus" role="status"></output>
 <div id="runs"></div><button id="moreRuns" hidden>載入更多</button>
 <button id="logout" hidden>登出</button>
-</dialog><script src="mountain.js?v=detail2"></script><script src="membership.js"></script></body></html>
+</dialog><script src="mountain.js?v=walk22"></script><script src="membership.js"></script></body></html>
