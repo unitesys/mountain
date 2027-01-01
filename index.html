@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><link rel="icon" type="image/png" href="./images/bluebird-logo09.png"><link rel="apple-touch-icon" href="./images/bluebird-logo09.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=ver27.01.01b">
+<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=mapControls2">
 <body class="onCover"><main></main>
 <header><button id="goHome" title="返回首頁" aria-label="返回首頁"><img src="./images/bluebird-logo09.png" alt="" width="36" height="36"><strong>青鳥築山林</strong></button><small id="mapName">國家公園</small><b id="cash"></b><span id="time"></span><button id="phase">開放營運</button><button id="pause">暫停</button><button id="speed">1×</button></header>
 <aside id="panel"><div class="row toolboxHead"><button id="look" title="點選地圖查看設施、路線或旅客" aria-controls="inspection">查看資訊</button><button id="construct" aria-controls="tools" title="選擇地形、鋪設、服務或種植工具">建築修造</button><button id="fold" aria-label="收起工具" aria-expanded="true" aria-controls="drawer" title="收起工具"></button></div><div id="drawer"><div hidden id="inspection"><div id="inspectTip" role="status"></div></div>
@@ -15,6 +15,7 @@
  <button id="immersive">沉浸體驗</button>
  <button id="menuToggle" aria-expanded="false" aria-controls="gameMenu">選單</button>
  <article hidden id="gameMenu" aria-label="遊戲選單">
+  <button id="goalsOpen" aria-haspopup="dialog">園區目標</button>
   <button id="routeCheck" aria-haspopup="dialog">路線評估</button>
   <button id="save">存檔匯出</button><button id="load">存檔匯入</button>
   <button id="weatherSettings">畫面與聲音</button><button id="parkGuide" aria-label="玩法說明" title="玩法說明（另開視窗）">玩法說明</button>
@@ -44,6 +45,7 @@
   <button id="walkView">第一人稱</button>
   <button id="walkExit">返回經營</button>
  </div>
+ <div id="walkVisit"></div>
  <div id="walkRide" aria-live="polite"></div>
  <div id="walkPad" role="group" aria-label="移動與轉向">
   <button type="button" aria-label="向左平移" data-shift="-1"></button>
@@ -63,7 +65,7 @@
   <h1><img src="./images/mountain-title.png" alt="青鳥築山林"></h1>
   <p>從湖畔的登山口出發，打造你的山林步道。</p>
   <div class="parkSetup">
-  <div class="homeFields mapRow"><label>地圖<select id="parkMap"></select></label><button id="createMap" type="button">＋ 建立地圖</button><button id="removeMap" hidden aria-label="刪除自訂地圖" title="刪除自訂地圖">刪除</button><img id="mapThumb" alt=""></div>
+  <div class="homeFields mapRow"><div class="mapControls"><label>地圖<select id="parkMap"></select></label><button id="createMap" type="button">＋ 建立地圖</button><button id="removeMap" hidden aria-label="刪除自訂地圖" title="刪除自訂地圖">刪除</button></div><img id="mapThumb" alt=""></div>
   <div class="homeFields"><label>難度<select id="difficulty"><option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option><option value="showcase">展示</option></select></label>
   <label>進度<select id="progressMode"></select></label></div>
   
@@ -75,6 +77,17 @@
  <div class="footLine"><span>© 2026 <a href="https://www.unitesys.com.tw" target="_blank" rel="noopener noreferrer">雲太系統</a></span><a href="mailto:blacleagle1028@gmail.com?subject=青鳥築山林%20意見回饋">✉ 意見回饋</a><button id="showStats">▥ 遊玩統計</button></div>
  </div>
 </div>
+<div hidden id="goalToast" role="status"></div>
+<dialog class="frontDialog" id="parkGoals" aria-labelledby="goalsTitle">
+ <div class="memberTop"><strong id="goalsTitle">園區目標</strong><button data-dismiss aria-label="關閉">×</button></div>
+ <div class="goalTabs"><button data-goal="0">星級評鑑</button><button data-goal="1">景點認證</button><button data-goal="2">成就收藏</button></div>
+ <div id="goalsBody"></div>
+</dialog>
+<dialog class="frontDialog" id="placeEditor" aria-labelledby="placeTitle">
+ <div class="memberTop"><strong id="placeTitle">命名</strong><button data-dismiss aria-label="關閉">×</button></div>
+ <form id="placeForm"><label>園區內名稱不重複，最多 10 字<input id="placeName" autocomplete="off"></label>
+ <div role="alert" id="placeError"></div><div class="goalTabs"><button type="button" id="placeReset">還原預設</button><button type="submit" class="gold">儲存名稱</button></div></form>
+</dialog>
 <dialog class="frontDialog" id="removeMapBox" aria-labelledby="removeTitle">
  <div class="memberTop"><strong id="removeTitle">刪除地圖</strong><button data-dismiss aria-label="關閉">×</button></div>
  <p id="removeInfo"></p>
@@ -126,7 +139,7 @@
 <fieldset class="musicSettings"><legend>聲音</legend><div class="soundOptions"><label>背景音樂<input type="checkbox" id="musicOn" checked></label><label>按鈕音效<input type="checkbox" id="soundFx"></label></div><label class="volume" for="musicVolume">音量 <output id="volumeValue" for="musicVolume">35%</output></label><input id="musicVolume" type="range" min="0" max="100" value="35"><small id="musicError" hidden>音樂無法播放，請重新開啟背景音樂。</small></fieldset>
 <button type="button" data-dismiss class="done">完成</button></div></dialog>
 
-<dialog class="frontDialog" id="playStats"><div class="memberTop"><strong>遊玩統計</strong><button aria-label="關閉" data-dismiss>×</button></div><div id="totals"></div><div id="parkTotals"></div></dialog><dialog class="frontDialog" id="member" aria-labelledby="memberTitle">
+<dialog class="frontDialog" id="playStats"><div class="memberTop"><strong>遊玩統計</strong><button aria-label="關閉" data-dismiss>×</button></div><div id="totals"></div></dialog><dialog class="frontDialog" id="member" aria-labelledby="memberTitle">
 <div class="memberTop"><strong id="memberTitle">會員中心</strong><button id="dismiss" aria-label="關閉">×</button></div>
 <form id="loginForm">
 <label>電子郵件<input name="email" type="email" autocomplete="username" required></label>
@@ -143,4 +156,4 @@
 <output id="memberStatus" role="status"></output>
 <div id="runs"></div><button id="moreRuns" hidden>載入更多</button>
 <button id="logout" hidden>登出</button>
-</dialog><script src="mountain.js?v=book8"></script><script src="membership.js"></script></body></html>
+</dialog><script src="mountain.js?v=guide2"></script><script src="membership.js"></script></body></html>
