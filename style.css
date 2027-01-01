@@ -558,9 +558,11 @@ body.manual{background:linear-gradient(135deg,#103d38,#326655);display:grid;plac
 #mapHelp{display:block;padding:0;background:none;box-shadow:none;border:0;z-index:7}
 :is(#mapHelpToggle,#globe){display:grid;place-items:center;width:38px;height:38px;border-radius:50%;padding:0;font:bold 21px system-ui;background:#103c39f7;color:#ffdf96;border:1px solid #eefbd56b;box-shadow:0 3px 10px #082f3055}
 :is(#mapHelpToggle,#globe):hover,:is(#mapHelpToggle,#globe)[aria-expanded=true]{background:#ffda88;color:#123d38}
-#mapTips{position:absolute;bottom:calc(100% + 7px);left:0;width:212px;max-height:calc(100dvh - 95px);overflow:auto;background:#103c39fa;border:1px solid #eefbd54a;border-radius:13px;padding:12px 15px;font-size:14px;line-height:1.8;box-shadow:0 6px 20px #082e2d49}
+#mapTips{position:absolute;bottom:calc(100% + 7px);left:0;width:max-content;min-width:212px;max-height:calc(100dvh - 95px);overflow:auto;background:#103c39fa;border:1px solid #eefbd54a;border-radius:13px;padding:12px 15px;font-size:14px;line-height:1.8;box-shadow:0 6px 20px #082e2d49}
 #mapTips strong{display:block;font-size:15px;padding-bottom:5px;margin-bottom:5px;border-bottom:1px solid #eefbd535}
 #mapTips b{display:inline-block;min-width:6.2em}
+#mapTips div.mouseTips>div{white-space:nowrap}
+#mapTips :is(.mouseTips b,b.mouseTips){min-width:5em}
 #mapTips .fingerTips{display:none}
 #mapTips #rotationHint{border-top:1px solid #eefbd535;padding-top:4px;margin-top:5px}
 @media(pointer:coarse),(pointer:none) and (max-width:960px){

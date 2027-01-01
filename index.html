@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><link rel="icon" type="image/png" href="./images/bluebird-logo09.png"><link rel="apple-touch-icon" href="./images/bluebird-logo09.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=walkpad2">
+<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=tips1">
 <body class="onCover"><main></main>
 <header><button id="goHome" title="返回首頁" aria-label="返回首頁"><img src="./images/bluebird-logo09.png" alt="" width="36" height="36"><strong>青鳥築山林</strong></button><small id="mapName">國家公園</small><b id="cash"></b><span id="time"></span><button id="phase">開放營運</button><button id="pause">暫停</button><button id="speed">1×</button></header>
 <aside id="panel"><div class="row toolboxHead"><button id="look" title="點選地圖查看設施、路線或旅客" aria-controls="inspection">查看資訊</button><button id="construct" aria-controls="tools" title="選擇地形、鋪設、服務或種植工具">建築修造</button><button id="fold" aria-label="收起工具" aria-expanded="true" aria-controls="drawer" title="收起工具"></button></div><div id="drawer"><div hidden id="inspection"><div id="inspectTip" role="status"></div></div>
@@ -27,7 +27,7 @@
  <button id="mapHelpToggle" type="button" aria-expanded="false" aria-controls="mapTips" aria-label="地圖操作提示" title="地圖操作提示">?</button>
  <div id="mapTips" hidden>
   <div class="mouseTips"><strong>滑鼠操作</strong>
-   <div><b>左鍵</b>選點</div><div><b>右鍵拖曳</b>轉動視角</div><div><b>中鍵拖曳</b>平移地圖</div><div><b>滾輪</b>縮放</div>
+   <div><b>左鍵點擊</b>選點</div><div><b>左鍵拖曳</b>平移地圖（施工除外）</div><div><b>中鍵拖曳</b>施工時平移</div><div><b>右鍵拖曳</b>3D 旋轉</div><div><b>滾輪</b>縮放</div>
   </div>
   <div class="fingerTips"><strong>觸控操作</strong>
    <div><b>輕點</b>選點</div><div><b>單指拖曳</b>平移地圖</div><div><b>雙指張合</b>縮放</div><div><b>雙指扭轉</b>旋轉視角</div><div><b>雙指上下滑</b>調整俯角</div>
@@ -104,4 +104,4 @@
 <output id="memberStatus" role="status"></output>
 <div id="runs"></div><button id="moreRuns" hidden>載入更多</button>
 <button id="logout" hidden>登出</button>
-</dialog><script src="mountain.js?v=seasons1"></script><script src="membership.js"></script></body></html>
+</dialog><script src="mountain.js?v=rotate3"></script><script src="membership.js"></script></body></html>
