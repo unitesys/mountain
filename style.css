@@ -257,7 +257,7 @@ body.onCover>main{display:none}
  .brandLine img{width:2.35em;height:2.35em}
  .homeLinks{gap:4px}
  #landing .homeLinks button{padding:0 5px;font-size:12px;height:40px;white-space:nowrap}
- #tryDemo .playIcon,.kicker{display:none}
+ #tryDemo .playIcon,.kicker>span{display:none}
  #landing #account,.footLine{font-size:clamp(12px,1.65vw,14px);max-width:92vw}
  .footLine{gap:9px;padding:0 10px}
 }
@@ -428,7 +428,7 @@ body.manual{background:linear-gradient(135deg,#103d38,#326655);display:grid;plac
 .bookTop span{font-size:16px;color:#ffdb89;margin-left:12px}
 #findTopic{font:inherit;min-width:0;width:32%;padding:10px 14px;color:#163b35;border:0;border-radius:12px;background:#fffdf5}
 #exitBook{font-size:24px;line-height:1;width:40px;padding:8px}
-.manual [role=tablist]{display:grid;grid-template-columns:repeat(6,1fr);background:#103b36;padding:0 16px 12px;gap:4px;color:#fff9df}
+.manual [role=tablist]{display:grid;grid-template-columns:repeat(8,1fr);background:#103b36;padding:0 16px 12px;gap:4px;color:#fff9df}
 .manual [role=tab]{padding:10px 1px;font-weight:bold}
 .manual [role=tab]:hover{background:#ffffff30}
 .manual [aria-selected=true],.manual [aria-selected=true]:hover{background:#ffdb89;color:#153e34}
@@ -450,11 +450,11 @@ body.manual{background:linear-gradient(135deg,#103d38,#326655);display:grid;plac
 #nextTopic{margin-top:18px;background:#195448;color:white;padding:10px 18px}
 @media(max-width:740px),(max-height:520px){
  body.manual{padding:0}.book{border-radius:0}.bookTop{padding:8px 12px;gap:6px;flex-wrap:wrap}.bookTop img{width:30px;height:30px}.bookTop h1{font-size:17px}.bookTop span{font-size:14px;margin-left:6px}
- .manual [role=tablist]{grid-template-columns:repeat(3,1fr);font-size:14px;padding:0 10px 8px}.manual [role=tab]{padding:8px 0}
+ .manual [role=tablist]{grid-template-columns:repeat(4,1fr);font-size:14px;padding:0 10px 8px}.manual [role=tab]{padding:8px 0}
  .cycle{grid-template-columns:repeat(2,1fr);gap:8px}.manual h2{font-size:18px}.manual dl{gap:6px 10px;grid-template-columns:minmax(4em,6em) 1fr}
 }
 @media(max-width:570px){#findTopic{width:100%;order:1;padding:7px 10px}}
-@media(max-height:520px) and (min-width:590px){.manual [role=tablist]{grid-template-columns:repeat(6,1fr)}.cycle{grid-template-columns:repeat(4,1fr)}}
+@media(max-height:520px) and (min-width:590px){.manual [role=tablist]{grid-template-columns:repeat(8,1fr)}.cycle{grid-template-columns:repeat(4,1fr)}}
 
 /* 操作示範影片依可用高度縮放，保留播放控制與段落按鈕。 */
 #movieBox{padding:14px;width:min(96vw,1310px,calc((96dvh - 140px) * 16 / 9 + 30px));max-width:96vw;max-height:96dvh}
@@ -730,4 +730,101 @@ body[data-explore]>:is(header,aside,#parkBar,#mapHelp,#mapNav,#guide){display:no
 @media (orientation:landscape) and (min-width:721px) and (max-height:360px){
  .coverCopy{--title-width:44dvh}
 
+}
+
+#routeReview{width:560px;max-width:94vw;padding:clamp(13px,3vw,22px);font-size:14px}
+#reviewBody .reviewStats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+#routeReview .reviewStats button{background:#082e29;border-radius:10px;padding:7px 0;font-size:clamp(12px,3.2vw,14px)}
+#routeReview .reviewStats button[aria-pressed=true]{background:#25574a;border-color:#ffdd83}
+#routeReview .reviewRow strong{font-size:16px}
+#routeReview .reviewRow small{letter-spacing:0}
+#routeReview .reviewRow small:empty{display:none}
+.reviewStats b{display:block;font-size:20px;color:#9ce8cb}
+.reviewStats button:nth-child(2) b,.reviewRow.level2 strong{color:#ffb394}
+.reviewStats button:nth-child(3) b,.reviewRow.level1 strong{color:#ffda88}
+#reviewBody details{margin-bottom:12px;color:#c1dbd0}
+#reviewBody summary{cursor:pointer;color:#ffdf94}
+.reviewRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #ffffff30}
+.reviewRow strong,.reviewRow small{display:block;color:#96eac8}
+.reviewRow small{color:#bfd9d0;font-size:13px}
+#routeReview .reviewRow button{flex:none;padding:9px 11px;background:#27594e}
+
+#routeReview #reviewTitle{display:block}
+
+#routeTrace{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;stroke-width:5px;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #092f28)}
+#routeKey{position:fixed;z-index:9;bottom:calc(58px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#062e2bf5;color:#fff;padding:5px 8px 5px 14px;border:1px solid #9bcdb483;border-radius:14px;font-size:13px;white-space:nowrap}
+#routeKey span:first-child:not(:last-of-type){color:#65ffb4}
+#routeKey span:nth-child(2){color:#ffda59}
+#routeKey span:last-of-type{color:#ffad9d}
+#routeKey button{padding:4px 9px;font-size:18px}
+
+#importBox #importTitle{display:block}
+#importBox #importInfo{color:#98efcf}
+#importBox>button{width:100%;text-align:center}
+
+#landing .mapRow label{flex:1;min-width:0}
+#landing #createMap{padding:0 9px;align-self:stretch;white-space:nowrap;border:1px solid #edcb7b;color:#ffdc88;font-size:14px}
+#mapMaker{width:690px;max-width:95vw;padding:clamp(12px,2.6vw,22px)}
+#mapMaker #makerTitle,#mapMaker small{display:block}
+#mapMaker .makerBody{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}
+#terrainFields,.makerBrush,.makerActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#mapMaker label{margin:0 0 6px;letter-spacing:0}
+#mapMaker select,#mapMaker input{display:block;width:100%;min-width:0;height:38px;font-size:15px;background:#092e28;color:white;border:1px solid #78a795;padding:5px 8px;border-radius:9px;margin:0}
+#mapMaker input::placeholder{color:#a9c5ba}
+#mapMaker small{text-align:center;letter-spacing:0;font-size:13px;margin:6px 0}
+#mapMaker button:not(.memberTop button){font-size:14px;padding:8px 3px;margin:0}
+#mapCanvas{width:100%;max-width:280px;aspect-ratio:1;margin:auto;border-radius:14px;cursor:crosshair;touch-action:pan-y}
+.makerBrush{grid-template-columns:1fr 64px}
+.makerActions{grid-template-columns:1fr 1fr 1.25fr;margin:12px 0 5px}
+#makerMessage{color:#ffbb92;font-size:14px}
+#mapThumb.customThumb{background:#b4d6cf;object-fit:contain;aspect-ratio:1}
+@media(max-width:570px){
+ #mapMaker .makerBody{grid-template-columns:1fr;gap:6px}
+ #mapMaker #mapCanvas{max-width:168px}
+ #mapMaker select,#mapMaker input{font-size:16px}
+ #terrainFields{gap:0 8px}
+ #landing #createMap{font-size:12px;padding-inline:6px}
+ #landing .mapRow{gap:5px}
+}
+
+@media(max-width:570px){
+ #mapMaker{max-height:94dvh}
+ #mapMaker .memberTop{margin-bottom:4px}
+ #mapMaker .makerView{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:0 10px}
+ #mapMaker #mapCanvas{grid-row:1/3;max-width:150px}
+ #mapMaker .makerBrush{grid-template-columns:minmax(0,1fr)}
+ #mapMaker .makerActions{position:sticky;bottom:0;background:#123e35;padding-block:5px}
+ #mapMaker .makerSettings label{line-height:1.45}
+}
+
+#mapMaker .makerActions{grid-template-columns:1.1fr 1fr 1fr 1.18fr;gap:5px}
+@media(max-width:420px){#mapMaker .makerActions button{font-size:12px;white-space:nowrap}}
+@media(max-width:340px){#mapMaker .makerActions{grid-template-columns:1fr 1fr}}
+
+#landing #removeMap{align-self:stretch;white-space:nowrap;color:#ffc1aa;padding:0 8px;font-size:13px;border-color:#d99d89}
+#landing #removeMap[hidden]{display:none}
+#removeMapBox #removeTitle{display:block;overflow-wrap:anywhere}
+#mapBackups>div{display:flex;gap:8px}
+#backupChoice{min-width:0;flex:1;color:white;background:#0a302c;border:1px solid #91b9a4;border-radius:9px;padding:6px}
+#removeMapBox button{white-space:nowrap}
+#removeMapBox .memberButtons button{flex:1}
+#removeMapBox #removeConfirmed{background:#ad4132;border-color:#ffb7a2}
+#removeStatus{font-size:14px;color:#ffdd8f}
+@media(max-width:500px){
+ #landing .mapRow:has(#removeMap:not([hidden])) #createMap{font-size:0}
+ #landing .mapRow:has(#removeMap:not([hidden])) #createMap:before{content:"＋ 建立";font-size:12px}
+ #landing #removeMap{font-size:12px;padding:0 5px}
+}
+
+.manual [role=tab]{font-size:clamp(12px,1.85vw,16px);white-space:nowrap}
+@media(max-width:740px){.manual [role=tab]{font-size:clamp(11px,3.4vw,14px)}}
+@media(max-width:740px) and (min-width:590px) and (max-height:520px){.manual [role=tab]{font-size:12px}}
+
+#landing .gameVersion{color:#fff0bf;font:600 14px/1.2 "Microsoft JhengHei",sans-serif;letter-spacing:.6px;text-shadow:0 1px 4px #001d17;white-space:nowrap;pointer-events:none}
+@media(orientation:portrait),(max-width:550px),(max-height:540px){
+ #landing .homeTop{position:relative;anchor-name:--home-top}
+ #landing .kicker{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 48px);z-index:1}
+ @media(max-width:375px){#landing .kicker{top:calc(max(10px,env(safe-area-inset-top)) + 82px)}}
+ @supports(top:anchor(bottom)){#landing .kicker{top:anchor(--home-top bottom)}}
+ #landing .gameVersion{font-size:12px;line-height:22px;padding:0 8px;border-radius:12px;background:#032820ce}
 }

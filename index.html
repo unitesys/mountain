@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><link rel="icon" type="image/png" href="./images/bluebird-logo09.png"><link rel="apple-touch-icon" href="./images/bluebird-logo09.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=tips1">
+<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=ver27.01.01b">
 <body class="onCover"><main></main>
 <header><button id="goHome" title="返回首頁" aria-label="返回首頁"><img src="./images/bluebird-logo09.png" alt="" width="36" height="36"><strong>青鳥築山林</strong></button><small id="mapName">國家公園</small><b id="cash"></b><span id="time"></span><button id="phase">開放營運</button><button id="pause">暫停</button><button id="speed">1×</button></header>
 <aside id="panel"><div class="row toolboxHead"><button id="look" title="點選地圖查看設施、路線或旅客" aria-controls="inspection">查看資訊</button><button id="construct" aria-controls="tools" title="選擇地形、鋪設、服務或種植工具">建築修造</button><button id="fold" aria-label="收起工具" aria-expanded="true" aria-controls="drawer" title="收起工具"></button></div><div id="drawer"><div hidden id="inspection"><div id="inspectTip" role="status"></div></div>
@@ -15,7 +15,8 @@
  <button id="immersive">沉浸體驗</button>
  <button id="menuToggle" aria-expanded="false" aria-controls="gameMenu">選單</button>
  <article hidden id="gameMenu" aria-label="遊戲選單">
-  <button id="save">存檔</button><button id="load">讀檔</button>
+  <button id="routeCheck" aria-haspopup="dialog">路線評估</button>
+  <button id="save">存檔匯出</button><button id="load">存檔匯入</button>
   <button id="weatherSettings">畫面與聲音</button><button id="parkGuide" aria-label="玩法說明" title="玩法說明（另開視窗）">玩法說明</button>
   <button id="newGame">難度 · 重玩</button>
  </article>
@@ -58,11 +59,11 @@
  <div class="homeTop"><div class="brandLine"><a href="https://www.youtube.com/channel/UCfwpTLtPJEbrPRxIKJtxMwg" target="_blank" rel="noopener noreferrer"><img src="./images/bluebird-logo09.png" alt="">青鳥山林誌</a></div>
  <div class="homeLinks"><button id="tryDemo" aria-haspopup="dialog" aria-controls="movieBox" title="播放國家公園操作示範"><span class="playIcon" aria-hidden="true">▶ </span>遊戲展示</button><button id="playGuide">玩法說明</button><button id="preferences">畫面與聲音</button></div></div>
  <div class="coverCopy">
-  <div class="kicker">MOUNTAIN TRAILS</div>
+  <div class="kicker"><span>MOUNTAIN TRAILS</span><small class="gameVersion">Ver 27.01.01</small></div>
   <h1><img src="./images/mountain-title.png" alt="青鳥築山林"></h1>
   <p>從湖畔的登山口出發，打造你的山林步道。</p>
   <div class="parkSetup">
-  <div class="homeFields mapRow"><label>地圖<select id="parkMap"></select></label><img id="mapThumb" alt=""></div>
+  <div class="homeFields mapRow"><label>地圖<select id="parkMap"></select></label><button id="createMap" type="button">＋ 建立地圖</button><button id="removeMap" hidden aria-label="刪除自訂地圖" title="刪除自訂地圖">刪除</button><img id="mapThumb" alt=""></div>
   <div class="homeFields"><label>難度<select id="difficulty"><option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option><option value="showcase">展示</option></select></label>
   <label>進度<select id="progressMode"></select></label></div>
   
@@ -74,6 +75,44 @@
  <div class="footLine"><span>© 2026 <a href="https://www.unitesys.com.tw" target="_blank" rel="noopener noreferrer">雲太系統</a></span><a href="mailto:blacleagle1028@gmail.com?subject=青鳥築山林%20意見回饋">✉ 意見回饋</a><button id="showStats">▥ 遊玩統計</button></div>
  </div>
 </div>
+<dialog class="frontDialog" id="removeMapBox" aria-labelledby="removeTitle">
+ <div class="memberTop"><strong id="removeTitle">刪除地圖</strong><button data-dismiss aria-label="關閉">×</button></div>
+ <p id="removeInfo"></p>
+ <div id="mapBackups"><label for="backupChoice">刪除前可逐份匯出進度</label><div><select id="backupChoice"></select><button id="exportBeforeRemove">存檔匯出</button></div></div>
+ <p role="status" id="removeStatus"></p>
+ <div class="memberButtons"><button data-dismiss autofocus>取消</button><button id="removeConfirmed">確認刪除</button></div>
+</dialog>
+<dialog class="frontDialog" id="mapMaker" aria-labelledby="makerTitle">
+ <div class="memberTop"><strong id="makerTitle">建立地圖</strong><button data-dismiss aria-label="關閉">×</button></div>
+ <form id="makerForm">
+  <div class="makerBody">
+   <div class="makerSettings">
+    <label>地圖名稱<input name="title" required placeholder="最多 10 個字" autocomplete="off"></label>
+    <div id="terrainFields">
+     <label>預設難度<select name="difficulty"><option value="easy">簡單</option><option selected value="normal">普通</option><option value="hard">困難</option></select></label>
+    </div>
+    <label>初始資金<input name="cash" type="number" min="1" max="9999999" step="1" placeholder="留空依各難度設定"></label>
+   </div>
+   <div class="makerView">
+    <canvas id="mapCanvas" aria-label="地圖俯視預覽"></canvas>
+    <small>金色圓點為遊客中心</small>
+    <div class="makerBrush"><select name="brush" id="mapBrush" aria-label="微調工具"><option value="">點圖微調（選用）</option><option value="hill">加山丘</option><option value="plain">鋪平原</option><option value="trees">補森林</option></select><button type="button" id="undoBrush">復原</button></div>
+   </div>
+  </div>
+  <div role="status" id="makerMessage"></div>
+  <div class="makerActions"><button type="button" id="importFromHome">匯入 JSON</button><button type="button" id="rerollMap">全部重選</button><button type="button" id="rerollWater">只換河流</button><button class="gold" id="keepMap" type="submit">生成並加入</button></div>
+ </form>
+</dialog>
+<input type="file" id="parkFile" accept=".json,application/json" hidden>
+<dialog class="frontDialog" id="importBox" aria-labelledby="importTitle">
+ <div class="memberTop"><strong id="importTitle">匯入園區</strong><button data-dismiss aria-label="關閉">×</button></div>
+ <b id="importInfo"></b><p id="importWarning"></p>
+ <button class="gold" id="confirmImport">確認匯入</button><button data-dismiss>取消</button>
+</dialog>
+<dialog class="frontDialog" id="routeReview" aria-labelledby="reviewTitle">
+ <div class="memberTop"><strong id="reviewTitle">路線評估</strong><button data-dismiss aria-label="關閉">×</button></div>
+ <div id="reviewBody"></div>
+</dialog>
 <dialog class="frontDialog" id="movieBox" aria-labelledby="movieTitle">
  <div class="memberTop"><strong id="movieTitle">國家公園 · 操作示範</strong><button data-dismiss aria-label="關閉影片">×</button></div>
  <video id="parkMovie" aria-label="國家公園經營與沉浸體驗操作示範，含畫面提示" playsinline controls preload="none" src="./videos/national-park-demo.mp4?v=walk1"></video>
@@ -104,4 +143,4 @@
 <output id="memberStatus" role="status"></output>
 <div id="runs"></div><button id="moreRuns" hidden>載入更多</button>
 <button id="logout" hidden>登出</button>
-</dialog><script src="mountain.js?v=treeclear1"></script><script src="membership.js"></script></body></html>
+</dialog><script src="mountain.js?v=book8"></script><script src="membership.js"></script></body></html>
