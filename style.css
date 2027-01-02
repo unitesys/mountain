@@ -958,6 +958,30 @@ body[data-explore]>:is(header,aside,#parkBar,#mapHelp,#mapNav,#guide){display:no
  .shareActions{justify-content:flex-end}
 }
 
+/* 會員私人雲端同步 */
+#syncBox{width:min(96vw,640px);max-width:96vw;max-height:90dvh;padding:clamp(14px,2.4vw,24px);overflow:hidden}
+#syncBox[open]{display:flex;flex-direction:column;gap:10px}
+#syncMember{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
+#syncGuest{display:flex;flex-direction:column;gap:10px;background:#092f2a;border:1px solid #afdfcd38;border-radius:12px;padding:14px}
+#syncGuest small{color:#d0ebe1;font-size:14px;line-height:1.6}
+.syncHint{margin:0;color:#c2e2d6;font-size:13px;line-height:1.55}
+#syncStatus{display:block;color:#ffde96;font-size:13px;min-height:1.3em}
+#syncList{overflow:auto;overscroll-behavior:contain;min-height:96px;max-height:48dvh;display:flex;flex-direction:column;gap:8px;padding-right:4px;scrollbar-width:thin}
+.syncRow{background:#082d29;border:1px solid #afdfcd3d;border-radius:11px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.syncRow strong{color:#fff4cf;font-size:14.5px}
+.syncSides{grid-column:1;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:#b8dcd0}
+.syncCtrl{grid-column:2;grid-row:1/span 2}
+.syncCtrl select{background:#103d36;border:1px solid #78a795;color:white;border-radius:8px;padding:6px 8px;font-size:13px}
+.syncDone{color:#8be8c2;font-size:13px;font-weight:700}
+.syncActions{gap:8px;margin-top:2px}
+.syncActions button{flex:1;margin:0}
+@media(max-width:520px){
+ #syncBox{padding:12px}
+ .syncRow{grid-template-columns:1fr}
+ .syncCtrl{grid-column:1;grid-row:auto}
+ .syncCtrl select{width:100%}
+}
+
 #reportBody .tiles strong{display:block}
 #routeKey.turnCard{max-height:42dvh;scrollbar-width:thin}
 #routeKey.turnCard>button{position:sticky;top:0}

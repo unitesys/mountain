@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><link rel="icon" type="image/png" href="./images/bluebird-logo09.png"><link rel="apple-touch-icon" href="./images/bluebird-logo09.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=d3d45e50fa79">
+<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=b1c0baafe81c">
 <body class="onCover"><div id="parkLoading" role="status" aria-live="polite" aria-atomic="true"><span id="loadMessage">正在載入遊戲…</span><button type="button" hidden onclick="location.reload()">重新載入</button></div><main></main>
 <header><button id="goHome" title="返回首頁" aria-label="返回首頁"><img src="./images/bluebird-logo09.png" alt="" width="36" height="36"><strong>青鳥築山林</strong></button><small id="mapName">國家公園</small><b id="cash"></b><span id="time"></span><button id="phase">開放營運</button><button id="pause">暫停</button><button id="speed">1×</button></header>
 <aside id="panel"><div class="row toolboxHead"><button id="look" title="點選地圖查看設施、路線或旅客" aria-controls="inspection">查看資訊</button><button id="construct" aria-controls="tools" title="選擇地形、鋪設、服務或種植工具">建築修造</button><button id="fold" aria-label="收起工具" aria-expanded="true" aria-controls="drawer" title="收起工具"></button></div><div id="drawer"><div hidden id="inspection"><div id="inspectTip" role="status"></div></div>
@@ -17,7 +17,7 @@
  <article hidden id="gameMenu" aria-label="遊戲選單">
   <button id="goalsOpen" aria-haspopup="dialog">園區目標</button>
   <button id="routeCheck" aria-haspopup="dialog">路線評估</button>
-  <button id="save">存檔匯出</button><button id="load">存檔匯入</button><button id="shareOpen" aria-haspopup="dialog" aria-controls="shareBox">線上分享</button>
+  <button id="save">存檔匯出</button><button id="load">存檔匯入</button><button id="syncOpen" aria-haspopup="dialog" aria-controls="syncBox">雲端同步</button><button id="shareOpen" aria-haspopup="dialog" aria-controls="shareBox">線上分享</button>
   <button id="weatherSettings">畫面與聲音</button><button id="parkGuide" aria-label="玩法說明" title="玩法說明（另開視窗）">玩法說明</button>
   <button id="newGame">難度 · 重玩</button>
  </article>
@@ -140,6 +140,16 @@
  <div id="shareList"></div>
  <button type="button" id="shareMore" hidden>載入更多</button>
 </dialog>
+<dialog class="frontDialog" id="syncBox" aria-labelledby="syncTitle">
+ <div class="memberTop"><strong id="syncTitle">雲端同步</strong><button data-dismiss aria-label="關閉">×</button></div>
+ <div id="syncGuest" hidden><small>登入並驗證會員後，即可同步本機與雲端的所有地圖進度及自訂地圖。</small><button type="button" id="syncLogin" class="gold">登入／加入會員</button></div>
+ <div id="syncMember" hidden>
+  <p class="syncHint">比對本機瀏覽器與個人雲端的所有地圖進度（含自訂地圖）。預設以較新進度為主，可依需求個別調整。</p>
+  <output id="syncStatus" role="status"></output>
+  <div id="syncList"></div>
+  <div class="memberButtons syncActions"><button type="button" id="syncRefresh">重新比對</button><button type="button" id="syncRun" class="gold">開始同步</button></div>
+ </div>
+</dialog>
 <dialog class="frontDialog" id="routeReview" aria-labelledby="reviewTitle">
  <div class="memberTop"><strong id="reviewTitle">路線評估</strong><button data-dismiss aria-label="關閉">×</button></div>
  <div id="reviewBody"></div>
@@ -168,10 +178,10 @@
 </form>
 <div id="verification" hidden><p>請開啟驗證信中的連結，再回來按「已完成驗證」。</p><button id="checked" class="gold">已完成驗證</button><button id="resend">重寄驗證信</button></div>
 <div id="profile" hidden>
-<div class="memberButtons"><button id="rename">修改名稱</button><button id="refreshRuns">重新同步</button></div>
+<div class="memberButtons"><button id="rename">修改名稱</button><button id="refreshRuns">重新同步</button><button type="button" id="memberCloudSync">雲端存檔同步</button></div>
 <form id="editName" hidden><label>青鳥山林誌共用的玩家名稱<input name="nickname" maxlength="24" autocomplete="nickname" required></label><button class="gold">儲存名稱</button></form>
 </div>
 <output id="memberStatus" role="status"></output>
 <div id="runs"></div><button id="moreRuns" hidden>載入更多</button>
 <button id="logout" hidden>登出</button>
-</dialog><script src="mountain.js?v=8b6f27c4d784" onerror="const box=document.getElementById('parkLoading');box.classList.add('failed');box.querySelector('span').textContent='遊戲載入失敗';box.querySelector('button').hidden=false"></script><script src="membership.js?v=92583abec51c"></script></body></html>
+</dialog><script src="mountain.js?v=ff353f8da709" onerror="const box=document.getElementById('parkLoading');box.classList.add('failed');box.querySelector('span').textContent='遊戲載入失敗';box.querySelector('button').hidden=false"></script><script src="membership.js?v=f5b4db280a8d"></script></body></html>
