@@ -934,27 +934,29 @@ body[data-explore]>:is(header,aside,#parkBar,#mapHelp,#mapNav,#guide){display:no
 #shareForm .memberButtons{gap:8px;margin-top:10px}
 #shareForm .memberButtons button{flex:1}
 #shareTabs{margin:0;gap:8px}
-#shareFilter{display:grid;grid-template-columns:minmax(130px,.9fr) 1.3fr;gap:8px}
-#shareFilter select,#shareFilter input{width:100%;min-width:0;box-sizing:border-box;background:#082d28;border:1px solid #78a795;color:white;border-radius:8px;padding:8px 10px;font-size:14px}
+#shareFilter{display:grid;grid-template-columns:minmax(130px,.75fr) 1.4fr;gap:8px;align-items:center}
+#shareFilter select,#shareFilter input{width:100%;min-width:0;height:38px;margin:0;box-sizing:border-box;background:#082d28;border:1px solid #78a795;color:white;border-radius:8px;padding:0 10px;font-size:14px}
 #shareStatus{display:block;color:#ffde96;font-size:13px;min-height:1.3em}
-#shareList{overflow:auto;overscroll-behavior:contain;min-height:120px;flex:1;display:flex;flex-direction:column;gap:10px;padding-right:4px;scrollbar-width:thin}
-.shareCard{background:#082d29;border:1px solid #afdfcd40;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
-.shareHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.shareHead strong{color:#fff4cf;font-size:15px;overflow-wrap:anywhere}
-.shareMeta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12.5px;color:#b8dcd0}
-.shareBadge{background:#154f44;color:#98efcf;border:1px solid #78c9ad55;border-radius:999px;padding:1px 8px;font-size:12px}
+#shareList{overflow:auto;overscroll-behavior:contain;min-height:120px;flex:1;display:flex;flex-direction:column;gap:6px;padding-right:4px;scrollbar-width:thin}
+.shareCard{width:100%;box-sizing:border-box;background:#082d29;border:1px solid #afdfcd38;border-radius:10px;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px}
+.shareMain{min-width:0;display:flex;flex-direction:column;gap:4px}
+.shareLine1,.shareLine2{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;min-width:0}
+.shareLine1 strong{color:#fff4cf;font-size:14.5px;overflow-wrap:anywhere}
+.shareMeta{font-size:12.5px;color:#b8dcd0}
+.shareBadge{background:#154f44;color:#98efcf;border:1px solid #78c9ad55;border-radius:999px;padding:0 7px;font-size:11.5px;line-height:1.6;white-space:nowrap}
 .shareBadge.custom{background:#3e3514;color:#ffe28a;border-color:#e5bd5a66}
-.shareNote{margin:2px 0;font-size:13.5px;color:#e4f4ee;line-height:1.5;overflow-wrap:anywhere}
-.shareFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;font-size:12.5px;color:#9fc6b8}
-.shareActions{display:flex;gap:8px}
-.shareActions button{padding:6px 12px;font-size:13px;border-radius:9px}
+.shareNote{font-size:13px;color:#e4f4ee;line-height:1.45;overflow-wrap:anywhere;flex:1 1 auto;min-width:0}
+.shareInfo{font-size:12px;color:#95bfb0;white-space:nowrap;margin-left:auto}
+.shareActions{display:flex;gap:6px;flex:none}
+.shareActions button{padding:6px 11px;font-size:13px;border-radius:8px;white-space:nowrap}
 .shareActions .shareImport{background:#ffdc85;color:#143b32;font-weight:700;border-color:#ffdc85}
 .shareActions .shareDelete{background:#4b1f1e;color:#ffd0c8;border-color:#d8786e66}
 #shareMore{width:100%;padding:9px;font-size:14px}
-@media(max-width:520px){
+@media(max-width:560px){
  #shareBox{padding:12px}
  #shareFilter{grid-template-columns:1fr}
- .shareFoot{flex-direction:column;align-items:stretch}
+ .shareCard{grid-template-columns:1fr}
+ .shareInfo{margin-left:0}
  .shareActions{justify-content:flex-end}
 }
 
@@ -980,6 +982,51 @@ body[data-explore]>:is(header,aside,#parkBar,#mapHelp,#mapNav,#guide){display:no
  .syncRow{grid-template-columns:1fr}
  .syncCtrl{grid-column:1;grid-row:auto}
  .syncCtrl select{width:100%}
+}
+
+.capRow{display:flex;flex-direction:column;gap:5px;margin:8px 0 4px;font-size:13px}
+.capRow>span{color:#cce5db}
+.capRow>div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.capRow button{padding:5px 0;text-align:center;border-radius:7px;font-size:12px;border:1px solid #88b8a855;background:#0a322d;color:#d6eee5}
+.capRow button[aria-pressed=true]{background:#ffdc85;color:#143b32;font-weight:700;border-color:#ffdc85}
+
+/* 遊戲說明書：文圖並重卡片與條列排版 */
+.manual .topic{padding:14px 0;border-bottom:1px solid #d7e0d2}
+.manual .topic:last-child{border-bottom:none}
+.manual code{background:#e5eee5;color:#124d41;padding:1px 5px;border-radius:5px;font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.gGrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.gBox{background:#fbfcf8;border:1px solid #cfdcd0;border-radius:14px;padding:13px 15px;box-shadow:0 2px 8px #103b360d}
+.gBox h3{margin:0 0 8px;color:#115346;font-size:15.5px;line-height:1.4;border-bottom:1px solid #e1eadf;padding-bottom:6px}
+.gList{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13.8px;line-height:1.62;color:#233934}
+.gList li strong{color:#0f4c3f}
+.gMapGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.gMapCard{margin:0;background:#fbfcf8;border:1px solid #cfdcd0;border-radius:13px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px #103b360d}
+.gMapCard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.gMapCard figcaption{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.5;color:#314d46}
+.gMapCard strong{color:#12574a;font-size:14px}
+.gTableWrap{overflow-x:auto;margin-top:4px}
+.gTable{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;color:#233934}
+.gTable th{background:#e4efe7;color:#124d41;font-weight:700;text-align:left;padding:6px 8px;border-bottom:2px solid #bdd3c4;white-space:nowrap}
+.gTable td{padding:6px 8px;border-bottom:1px solid #e3ece4;vertical-align:top}
+.gTable tr:last-child td{border-bottom:none}
+.gTable td strong{color:#0f4c3f;white-space:nowrap}
+.gDiagram{width:100%;height:auto;display:block;margin-top:6px}
+.gDevices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.gDevices svg{width:100%;height:auto;display:block}
+.gStatusBar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.gPill{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;line-height:1.4}
+.gPill.ok{background:#e1f3e8;color:#125a37;border:1px solid #9bd1b0}
+.gPill.warn{background:#fbf2d8;color:#744d07;border:1px solid #e2c06b}
+.gPill.err{background:#fbe4e1;color:#82241c;border:1px solid #e2a29b}
+.gPill.info{background:#e9eff0;color:#2b4a4e;border:1px solid #bcccd0}
+.gTip{margin:9px 0 0;padding:8px 10px;background:#eef5ec;border-left:3px solid #2b7a64;border-radius:6px;font-size:12.8px;line-height:1.55;color:#1f433a}
+@media(max-width:740px){
+ .gGrid2,.gDevices{grid-template-columns:1fr}
+ .gMapGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:460px){
+ .gMapGrid{grid-template-columns:1fr}
+ .gBox{padding:11px 12px}
 }
 
 #reportBody .tiles strong{display:block}
