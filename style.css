@@ -919,6 +919,45 @@ body[data-explore]>:is(header,aside,#parkBar,#mapHelp,#mapNav,#guide){display:no
 #routeReview .tripTabs button{padding:9px 3px;font-size:14px}
 #tripPanel .tripFields label{margin:0;min-width:0}
 
+/* 線上分享存檔 */
+#shareBox{width:min(96vw,680px);max-width:96vw;max-height:92dvh;padding:clamp(14px,2.4vw,24px);overflow:hidden}
+#shareBox[open]{display:flex;flex-direction:column;gap:10px}
+#shareBox>.memberTop,#shareBar,#shareTabs,#shareFilter,#shareStatus,#shareMore{flex:none}
+#shareBar{background:#092f2a;border:1px solid #afdfcd38;border-radius:12px;padding:10px 12px}
+#shareGuest,#shareMember{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#shareGuest small,#shareMember small{color:#c5e4d8;font-size:13px;line-height:1.5;flex:1;min-width:180px}
+#shareBar .gold{width:auto;margin:0;padding:8px 14px;font-size:14px}
+#shareForm{margin-top:10px;padding-top:10px;border-top:1px solid #ccf3df2e}
+#shareCurrentMap{display:block;color:#99efd1;font-size:13px;margin-bottom:6px}
+#shareForm label{margin:8px 0;font-size:13px;color:#d6eee5}
+#shareForm input{width:100%;box-sizing:border-box;margin-top:4px}
+#shareForm .memberButtons{gap:8px;margin-top:10px}
+#shareForm .memberButtons button{flex:1}
+#shareTabs{margin:0;gap:8px}
+#shareFilter{display:grid;grid-template-columns:minmax(130px,.9fr) 1.3fr;gap:8px}
+#shareFilter select,#shareFilter input{width:100%;min-width:0;box-sizing:border-box;background:#082d28;border:1px solid #78a795;color:white;border-radius:8px;padding:8px 10px;font-size:14px}
+#shareStatus{display:block;color:#ffde96;font-size:13px;min-height:1.3em}
+#shareList{overflow:auto;overscroll-behavior:contain;min-height:120px;flex:1;display:flex;flex-direction:column;gap:10px;padding-right:4px;scrollbar-width:thin}
+.shareCard{background:#082d29;border:1px solid #afdfcd40;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.shareHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.shareHead strong{color:#fff4cf;font-size:15px;overflow-wrap:anywhere}
+.shareMeta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12.5px;color:#b8dcd0}
+.shareBadge{background:#154f44;color:#98efcf;border:1px solid #78c9ad55;border-radius:999px;padding:1px 8px;font-size:12px}
+.shareBadge.custom{background:#3e3514;color:#ffe28a;border-color:#e5bd5a66}
+.shareNote{margin:2px 0;font-size:13.5px;color:#e4f4ee;line-height:1.5;overflow-wrap:anywhere}
+.shareFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;font-size:12.5px;color:#9fc6b8}
+.shareActions{display:flex;gap:8px}
+.shareActions button{padding:6px 12px;font-size:13px;border-radius:9px}
+.shareActions .shareImport{background:#ffdc85;color:#143b32;font-weight:700;border-color:#ffdc85}
+.shareActions .shareDelete{background:#4b1f1e;color:#ffd0c8;border-color:#d8786e66}
+#shareMore{width:100%;padding:9px;font-size:14px}
+@media(max-width:520px){
+ #shareBox{padding:12px}
+ #shareFilter{grid-template-columns:1fr}
+ .shareFoot{flex-direction:column;align-items:stretch}
+ .shareActions{justify-content:flex-end}
+}
+
 #reportBody .tiles strong{display:block}
 #routeKey.turnCard{max-height:42dvh;scrollbar-width:thin}
 #routeKey.turnCard>button{position:sticky;top:0}

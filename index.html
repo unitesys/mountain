@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><link rel="icon" type="image/png" href="./images/bluebird-logo09.png"><link rel="apple-touch-icon" href="./images/bluebird-logo09.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=39230b02c7c3">
+<title>青鳥山林誌｜青鳥築山林</title><link rel="stylesheet" href="style.css?v=d3d45e50fa79">
 <body class="onCover"><div id="parkLoading" role="status" aria-live="polite" aria-atomic="true"><span id="loadMessage">正在載入遊戲…</span><button type="button" hidden onclick="location.reload()">重新載入</button></div><main></main>
 <header><button id="goHome" title="返回首頁" aria-label="返回首頁"><img src="./images/bluebird-logo09.png" alt="" width="36" height="36"><strong>青鳥築山林</strong></button><small id="mapName">國家公園</small><b id="cash"></b><span id="time"></span><button id="phase">開放營運</button><button id="pause">暫停</button><button id="speed">1×</button></header>
 <aside id="panel"><div class="row toolboxHead"><button id="look" title="點選地圖查看設施、路線或旅客" aria-controls="inspection">查看資訊</button><button id="construct" aria-controls="tools" title="選擇地形、鋪設、服務或種植工具">建築修造</button><button id="fold" aria-label="收起工具" aria-expanded="true" aria-controls="drawer" title="收起工具"></button></div><div id="drawer"><div hidden id="inspection"><div id="inspectTip" role="status"></div></div>
@@ -17,7 +17,7 @@
  <article hidden id="gameMenu" aria-label="遊戲選單">
   <button id="goalsOpen" aria-haspopup="dialog">園區目標</button>
   <button id="routeCheck" aria-haspopup="dialog">路線評估</button>
-  <button id="save">存檔匯出</button><button id="load">存檔匯入</button>
+  <button id="save">存檔匯出</button><button id="load">存檔匯入</button><button id="shareOpen" aria-haspopup="dialog" aria-controls="shareBox">線上分享</button>
   <button id="weatherSettings">畫面與聲音</button><button id="parkGuide" aria-label="玩法說明" title="玩法說明（另開視窗）">玩法說明</button>
   <button id="newGame">難度 · 重玩</button>
  </article>
@@ -122,6 +122,24 @@
  <b id="importInfo"></b><p id="importWarning"></p>
  <button class="gold" id="confirmImport">確認匯入</button><button data-dismiss>取消</button>
 </dialog>
+<dialog class="frontDialog" id="shareBox" aria-labelledby="shareTitle">
+ <div class="memberTop"><strong id="shareTitle">線上分享</strong><button data-dismiss aria-label="關閉">×</button></div>
+ <div id="shareBar">
+  <div id="shareGuest"><small>登入並驗證會員後，可上傳目前園區並管理自己的分享。</small><button type="button" id="shareLogin">登入／加入會員</button></div>
+  <div id="shareMember" hidden><small id="shareQuota"></small><button type="button" id="shareToggle" class="gold">＋ 上傳目前園區</button></div>
+  <form id="shareForm" hidden>
+   <small id="shareCurrentMap"></small>
+   <label>分享標題（必填，最多 24 字）<input id="shareName" maxlength="24" required autocomplete="off"></label>
+   <label>簡單描述（選填，最多 80 字）<input id="shareNote" maxlength="80" autocomplete="off" placeholder="例如：雙瀑布環湖步道、山屋路線與景觀台"></label>
+   <div class="memberButtons"><button type="button" id="shareCancel">取消</button><button type="submit" id="shareSubmit" class="gold">確認上傳</button></div>
+  </form>
+ </div>
+ <div class="goalTabs" id="shareTabs" role="group" aria-label="排序與篩選"><button type="button" data-share-tab="latest" aria-pressed="true">最新上傳</button><button type="button" data-share-tab="popular" aria-pressed="false">熱門下載</button><button type="button" data-share-tab="mine" aria-pressed="false" hidden>我上傳的</button></div>
+ <div id="shareFilter"><select id="shareMapFilter" aria-label="依地圖篩選"></select><input id="shareSearch" type="search" placeholder="搜尋地圖、標題、描述或作者" aria-label="搜尋分享存檔"></div>
+ <output id="shareStatus" role="status"></output>
+ <div id="shareList"></div>
+ <button type="button" id="shareMore" hidden>載入更多</button>
+</dialog>
 <dialog class="frontDialog" id="routeReview" aria-labelledby="reviewTitle">
  <div class="memberTop"><strong id="reviewTitle">路線評估</strong><button data-dismiss aria-label="關閉">×</button></div>
  <div id="reviewBody"></div>
@@ -156,4 +174,4 @@
 <output id="memberStatus" role="status"></output>
 <div id="runs"></div><button id="moreRuns" hidden>載入更多</button>
 <button id="logout" hidden>登出</button>
-</dialog><script src="mountain.js?v=9825ef57e6bd" onerror="const box=document.getElementById('parkLoading');box.classList.add('failed');box.querySelector('span').textContent='遊戲載入失敗';box.querySelector('button').hidden=false"></script><script src="membership.js"></script></body></html>
+</dialog><script src="mountain.js?v=8b6f27c4d784" onerror="const box=document.getElementById('parkLoading');box.classList.add('failed');box.querySelector('span').textContent='遊戲載入失敗';box.querySelector('button').hidden=false"></script><script src="membership.js?v=92583abec51c"></script></body></html>
