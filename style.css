@@ -989,6 +989,12 @@ body[data-explore]>:is(header,aside,#parkBar,#mapHelp,#mapNav,#guide){display:no
 .capRow>div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 .capRow button{padding:5px 0;text-align:center;border-radius:7px;font-size:12px;border:1px solid #88b8a855;background:#0a322d;color:#d6eee5}
 .capRow button[aria-pressed=true]{background:#ffdc85;color:#143b32;font-weight:700;border-color:#ffdc85}
+.weatherFx{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.weatherFx button{padding:7px 6px;border-radius:10px;font-weight:700;font-size:13px;border:1px solid #ffdc8566;color:#fff2c6}
+#rainbowBtn{background:linear-gradient(135deg,#1f5c52,#2c6b7a)}
+#rainbowBtn[aria-pressed=true]{background:linear-gradient(135deg,#357a67,#e0a94c);color:#14332b;border-color:#ffdc85}
+#fireworksBtn{background:linear-gradient(135deg,#2a4d69,#6a325c)}
+.weatherFx button:hover{filter:brightness(1.16);border-color:#ffdc85}
 
 /* 遊戲說明書：文圖並重卡片與條列排版 */
 .manual .topic{padding:14px 0;border-bottom:1px solid #d7e0d2}
